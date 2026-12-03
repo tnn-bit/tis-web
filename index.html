@@ -1986,6 +1986,7 @@ body:not([data-page="hom-nay"]) #view.enter{animation:macin .45s cubic-bezier(.2
 .bk-conf{padding:12px;border-radius:16px;background:#ff6b8f1f;border:1px solid #ff6b8f55}.bk-conf[hidden]{display:none}
 .bk-conf p{color:var(--txt)!important}.bk-conf div{display:flex;gap:8px;margin-top:10px}.bk-conf .neg{color:#ff9ab6!important}
 .bkw small{font-weight:700;font-size:12px;color:var(--txt3);line-height:1.5}
+#fDelAll{display:block;width:100%;margin-top:12px;background:transparent!important;border:1px dashed #ff9ab666!important;color:#ff9ab6!important;box-shadow:none!important;font-size:12.5px;min-height:36px}#fDelAll[hidden]{display:none}
 /* nhập lịch từ Google Calendar */
 .gcw{max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain}
 .gc-how{margin:0;padding:0 0 0 20px;font-weight:700;font-size:13.5px;color:var(--txt2);line-height:1.7}.gc-how b{color:#fff}
@@ -2038,6 +2039,7 @@ body:not([data-page="hom-nay"]) #view.enter{animation:macin .45s cubic-bezier(.2
       <button type="button" id="fDel" class="mini">Xoá buổi này</button>
       <span class="row"><button type="button" id="fCancel">Đóng</button><button class="main">Lưu</button></span>
     </div>
+    <button type="button" id="fDelAll" hidden></button>
   </form>
 </div>
 <div id="focus" hidden role="dialog" aria-modal="true" aria-label="Chế độ tập trung"><div class="fz-scene" id="fzScene"></div><div id="fzUI"></div></div>
@@ -3721,7 +3723,8 @@ $('toast').addEventListener('click',e=>{if(e.target.id!=='undoBtn'||!undoPre)ret
 const commit=()=>{save();render()};
 
 /* ---------- form buổi ---------- */
-let editing=null,delArmed=false,skipKey=null;
+let editing=null,delArmed=false,allArmed=false,skipKey=null;
+const sameTitle=t=>{const k=String(t||'').trim().toLowerCase();return S.events.filter(e=>String(e.title||'').trim().toLowerCase()===k)};
 $('fDay').innerHTML=DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join('');
 const syncRep=()=>{const o=$('fRep').value==='once';$('fDateBox').style.display=o?'':'none';$('fDayBox').style.display=o?'none':''};
 $('fRep').onchange=syncRep;
@@ -3733,6 +3736,7 @@ function openForm(id,date){
   $('fStart').value=e.start;$('fEnd').value=e.end;$('fErr').hidden=true;$('fDel').style.visibility=editing?'visible':'hidden';$('fDel').textContent='Xoá buổi này';
   skipKey=editing&&date?date+'|'+editing.id:null;$('fSkip').hidden=!skipKey;
   if(skipKey)$('fSkip').textContent=(S.skip[skipKey]?'Có học/dạy lại ngày ':'Báo nghỉ riêng ngày ')+dm(parse(date));
+  {const n=editing?sameTitle(editing.title).length:0;allArmed=false;$('fDelAll').hidden=n<2;if(n>1)$('fDelAll').textContent=`Xoá hết ${n} buổi "${editing.title}"`}
   syncRep();$('sheet').hidden=false;if(!editing)$('fTitle').focus();
 }
 const closeForm=()=>{$('sheet').hidden=true};
@@ -3741,6 +3745,11 @@ $('fSkip').onclick=()=>{S.skip[skipKey]?delete S.skip[skipKey]:(S.skip[skipKey]=
 $('sheet').onclick=e=>{if(e.target===$('sheet'))closeForm()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeForm()});
 $('fDel').onclick=()=>{if(!delArmed){delArmed=true;$('fDel').textContent='Bấm lần nữa để xoá';return}S.events=S.events.filter(e=>e!==editing&&e.id!==editing.id);closeForm();commit()};
+$('fDelAll').onclick=()=>{if(!editing)return;const l=sameTitle(editing.title),t=editing.title;
+  if(!allArmed){allArmed=true;$('fDelAll').textContent=`Bấm lần nữa để xoá hết ${l.length} buổi`;return}
+  undoPre=JSON.stringify([S,C,M]);const ids=new Set(l.map(e=>e.id));S.events=S.events.filter(e=>!ids.has(e.id));
+  for(const o of[S.done,S.skip])for(const k of Object.keys(o))if(ids.has(k.slice(k.indexOf('|')+1)))delete o[k];
+  closeForm();commit();toast(`Đã xoá ${l.length} buổi "${t}"`,1)};
 $('evForm').onsubmit=ev=>{
   ev.preventDefault();const t=$('fTitle').value.trim(),a=$('fStart').value,b=$('fEnd').value,once=$('fRep').value==='once';
   const err=!t?'Nhập tên buổi nha.':once&&!$('fDate').value?'Chọn ngày cho buổi này.':a&&b&&mins(b)<=mins(a)?'Giờ kết thúc phải sau giờ bắt đầu.':'';
