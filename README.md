@@ -28,6 +28,14 @@ Mở địa chỉ đó bằng Chrome, bấm biểu tượng cài đặt ở cu�
 
 Chuyển dữ liệu giữa hai bản: bấm **⇅ Sao lưu → Tải bản sao lưu** ở bản này, rồi **Khôi phục từ file sao lưu** ở bản kia. Ảnh và file trong thư mục không đi theo bản sao lưu.
 
+## Folder Cá: kế hoạch trả nợ
+
+Trong tab **Tiền** có một folder hình bé chó. Bên trong là kế hoạch trả nợ theo từng tháng: thu, các khoản nợ, chi tiêu, khoản vay xoay vòng. Số nào cũng sửa được; web tự tính dư tháng, tiền còn, còn phải trả bao nhiêu và khi nào hết nợ.
+
+- **Tạo kế hoạch mới** lấy sẵn khoản vay và giá dạy đang có trong sổ tiền.
+- **Nhập từ file** nhận file kế hoạch (`ke-hoach-*.json`) hoặc file sao lưu của web.
+- Kế hoạch nằm chung trong file sao lưu, nên **⇅ Sao lưu** là giữ được.
+
 ## Nhập lịch từ Google Calendar
 
 Web không tự đồng bộ với Google Calendar. Muốn đưa lịch vào:
@@ -40,4 +48,4 @@ Web chỉ thêm buổi mới, bỏ qua buổi trùng với buổi đã có, và 
 
 ## Riêng tư
 
-Code trong repo không chứa dữ liệu cá nhân. Đừng đưa file sao lưu (`tis-web-sao-luu-*.json`) hay file lịch (`.ics`, `.zip`) vào repo: file `.gitignore` đã chặn sẵn.
+Code trong repo không chứa dữ liệu cá nhân. Đừng đưa file sao lưu (`tis-web-sao-luu-*.json`) file kế hoạch (`ke-hoach-*.json`) hay file lịch (`.ics`, `.zip`) vào repo: file `.gitignore` đã chặn sẵn.
