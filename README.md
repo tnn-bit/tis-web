@@ -28,6 +28,16 @@ Mở địa chỉ đó bằng Chrome, bấm biểu tượng cài đặt ở cu�
 
 Chuyển dữ liệu giữa hai bản: bấm **⇅ Sao lưu → Tải bản sao lưu** ở bản này, rồi **Khôi phục từ file sao lưu** ở bản kia. Ảnh và file trong thư mục không đi theo bản sao lưu.
 
+## Nhập lịch từ Google Calendar
+
+Web không tự đồng bộ với Google Calendar. Muốn đưa lịch vào:
+
+1. Trên máy tính, mở calendar.google.com → ⚙ **Cài đặt → Nhập và xuất → Xuất** để tải file `.zip`.
+2. Trong web, vào **Lịch tuần → Nhập lịch từ Google Calendar** (hoặc **⇅ Sao lưu**), chọn file `.zip` hay `.ics` đó.
+3. Chọn tháng muốn nhập rồi bấm **Nhập**.
+
+Web chỉ thêm buổi mới, bỏ qua buổi trùng với buổi đã có, và giữ nguyên các ô đã tick. Nhập lại file mới hơn thì buổi đổi giờ được cập nhật, buổi đã xoá trên Calendar (từ hôm nay trở đi) được bỏ.
+
 ## Riêng tư
 
-Code trong repo không chứa dữ liệu cá nhân. Đừng đưa file sao lưu (`tis-web-sao-luu-*.json`) vào repo: file `.gitignore` đã chặn sẵn.
+Code trong repo không chứa dữ liệu cá nhân. Đừng đưa file sao lưu (`tis-web-sao-luu-*.json`) hay file lịch (`.ics`, `.zip`) vào repo: file `.gitignore` đã chặn sẵn.

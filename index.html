@@ -1986,6 +1986,29 @@ body:not([data-page="hom-nay"]) #view.enter{animation:macin .45s cubic-bezier(.2
 .bk-conf{padding:12px;border-radius:16px;background:#ff6b8f1f;border:1px solid #ff6b8f55}.bk-conf[hidden]{display:none}
 .bk-conf p{color:var(--txt)!important}.bk-conf div{display:flex;gap:8px;margin-top:10px}.bk-conf .neg{color:#ff9ab6!important}
 .bkw small{font-weight:700;font-size:12px;color:var(--txt3);line-height:1.5}
+/* nhập lịch từ Google Calendar */
+.gcw{max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain}
+.gc-how{margin:0;padding:0 0 0 20px;font-weight:700;font-size:13.5px;color:var(--txt2);line-height:1.7}.gc-how b{color:#fff}
+.bk-gc{display:block;width:100%;text-align:center;padding:12px!important;border-radius:999px!important;border:1px dashed #ffffff55!important;background:transparent!important;box-shadow:none!important;font:800 14px var(--body)!important;color:var(--st)!important;cursor:pointer}
+.gc-cals{display:flex;flex-wrap:wrap;gap:6px}
+.gc-cal{font:800 12px var(--body)!important;padding:6px 12px!important;min-height:0!important;border-radius:999px!important;background:#ffffff10!important;border:1px solid #ffffff2a!important;color:var(--txt2)!important;box-shadow:none!important;transition:none!important}
+.gc-cal[aria-pressed=true]{background:#ffb8d233!important;border-color:var(--pk)!important;color:#fff!important}
+.gc-ms{display:flex;flex-direction:column;gap:8px}
+.gc-m{display:grid!important;grid-template-columns:22px auto 1fr;align-items:center;gap:11px;width:100%;text-align:left;padding:11px 15px!important;border-radius:20px!important;background:#ffffff0d!important;border:1px solid #ffffff22!important;box-shadow:none!important;color:var(--txt2)!important;transition:none!important;transform:none!important;cursor:pointer}
+.gc-m i{width:20px;height:20px;border-radius:50%;border:2px solid #ffffff55;display:block}
+.gc-m b{font:700 16.5px/1.1 var(--display);color:#fff;white-space:nowrap}.gc-m b small{font:800 11px var(--body);color:var(--txt3);margin-left:6px}
+.gc-m span{justify-self:end;text-align:right;font:800 12px/1.35 var(--body);color:var(--txt2)}
+.gc-m[aria-pressed=true]{background:#ffb8d21f!important;border-color:var(--pk)!important}
+.gc-m[aria-pressed=true] i{background:var(--pk);border-color:var(--pk);box-shadow:inset 0 0 0 3px #2b2464}
+.gc-m[aria-pressed=true] span{color:var(--pk)}
+.gc-m:disabled{opacity:.5;cursor:default}
+.gc-note{padding:10px 12px;border-radius:14px;background:#ffd98a17;border:1px solid #ffd98a40;color:var(--txt)!important;font-size:12.5px!important}.gc-note[hidden]{display:none}
+.gcw .main:disabled{opacity:.5}
+.gcw h2{padding-right:46px}
+.gcw.gc2{padding-bottom:0}
+.gc-foot{position:sticky;bottom:0;margin:0 -22px;padding:14px 22px 18px;background:linear-gradient(#2b246400,#2b2464 14px);display:flex;flex-direction:column;gap:6px}
+.gc-foot .mini.ghost{align-self:center}
+.gc-open{margin-top:12px}
 @media (max-width:480px){#bk span{display:none}}
 </style>
 </head>
@@ -2971,7 +2994,7 @@ function vWeek(){
   <section class="card"><div class="row spread"><h2>${DAYS[selDay]} <span class="muted">${dm(d)}${iso(d)===iso(now)?' · hôm nay':''}</span></h2><button class="mini main" data-a="new" data-date="${iso(d)}">Thêm buổi</button></div>
    <div class="tl">${l.length?l.map(e=>evRow(e,d,false)).join(''):'<p class="muted">Một ngày trống.</p>'}</div>
    ${c.length?`<p class="note">Trùng giờ: ${esc(c.join('; '))}</p>`:''}${late?'<p class="note">Có buổi kết thúc sát giờ ngủ.</p>':''}${(()=>{const R=route(d);return R.tight.length?`<p class="note">Chuyển chỗ gấp: ${esc(R.tight.map(tightTxt).join('; '))}</p>`:''})()}
-   <p class="muted">Khoảng trống: ${f.out.length?f.out.map(s=>hm(s[0])+'–'+hm(s[1])).join(', '):'không có'}${f.unknown?' (chưa tính buổi thiếu giờ)':''}</p>${LEGEND}</section>
+   <p class="muted">Khoảng trống: ${f.out.length?f.out.map(s=>hm(s[0])+'–'+hm(s[1])).join(', '):'không có'}${f.unknown?' (chưa tính buổi thiếu giờ)':''}</p>${LEGEND}<button type="button" class="mini ghost gc-open" data-a="gcOpen">⬆ Nhập lịch từ Google Calendar</button></section>
   <div style="display:grid;gap:16px;min-width:0"><section class="card"><h2>Cả tuần</h2><div class="stats"><div class="stat"><b>${dur(hours.school)}</b><span>học trường</span></div><div class="stat"><b>${dur(hours.teach)}</b><span>đi dạy</span></div><div class="stat"><b>${dur(hours.ielts)}</b><span>IELTS đã xếp</span></div></div>${missing?`<p class="muted">${missing} buổi chưa đủ giờ nên chưa cộng vào.</p>`:''}</section>
   <section class="card mint"><h2>Ngày healing</h2><p>${heal}</p><div class="fields"><label>Chọn ngày<select data-c="heal" id="healSel"><option value="">Chưa chọn</option>${DAYS.map((x,i)=>`<option value="${i}" ${S.healDay===i?'selected':''}>${x}</option>`).join('')}</select></label><label>Phút đi lại mỗi chiều<input type="number" id="buf" data-c="buffer" min="0" max="120" step="5" value="${S.buffer}"></label></div></section></div>`;
 }
@@ -3177,25 +3200,179 @@ function pwaSetup(){try{const add=(rel,href)=>{const l=document.createElement('l
 /* sao lưu và khôi phục */
 let bkData=null;
 function cleanAssets(){const ok=id=>window.claude?!/^L-/.test(id):!!LBLOB[id];M.items.forEach(i=>{if(i.img&&!ok(i.img))i.img=''});IF.items=IF.items.filter(f=>ok(f.asset))}
-function bkOpen(){let r=$('bkx');if(!r){r=document.createElement('div');r.id='bkx';document.body.append(r);r.addEventListener('click',bkClick);r.addEventListener('change',bkChange)}
+function bkRoot(){let r=$('bkx');if(!r){r=document.createElement('div');r.id='bkx';document.body.append(r);r.addEventListener('click',bkClick);r.addEventListener('change',bkChange);
+    r.addEventListener('dragover',e=>{if(r.querySelector('[data-b="gcf"]'))e.preventDefault()});r.addEventListener('drop',e=>{if(!r.querySelector('[data-b="gcf"]'))return;e.preventDefault();const fl=[...((e.dataTransfer||{}).files||[])];if(fl.length)gcFiles(fl)})}return r}
+function bkOpen(){const r=bkRoot();gcSt=null;
   bkData=null;r.hidden=false;document.body.classList.add('cm-lock');
   r.innerHTML=`<div class="bkw" role="dialog" aria-modal="true" aria-label="Sao lưu dữ liệu"><button class="cmo-x" data-b="close" aria-label="Đóng">✕</button><h2>Sao lưu dữ liệu</h2>
    <p>Tải toàn bộ lịch, IELTS, sổ tiền và nhật ký về một file. Dùng file này để chuyển dữ liệu giữa bản trong Claude và bản web riêng, hoặc để phòng khi mất dữ liệu.</p>
    <button class="main" data-b="exp">⬇ Tải bản sao lưu</button>
    <label class="bk-imp">⬆ Khôi phục từ file sao lưu<input type="file" accept=".json,application/json" data-b="imp"></label>
    <div class="bk-conf" id="bkConf" hidden><p id="bkInfo"></p><div><button class="mini" data-b="no">Huỷ</button><button class="mini ghost neg" data-b="yes">Ghi đè và khôi phục</button></div></div>
+   <button type="button" class="bk-gc" data-b="gc">⬆ Nhập lịch từ Google Calendar</button>
    <small>${window.claude?'Ti đang ở bản trong Claude: dữ liệu đồng bộ theo tài khoản, cô IELTS và trợ lý ghi vào được.':'Ti đang ở bản web riêng: dữ liệu chỉ nằm trong trình duyệt này, nên thỉnh thoảng tải bản sao lưu nha.'} Ảnh và file trong thư mục không nằm trong bản sao lưu.</small></div>`}
-function bkClose(){const r=$('bkx');if(r){r.hidden=true;r.innerHTML=''}document.body.classList.remove('cm-lock');bkData=null}
+function bkClose(){const r=$('bkx');if(r){r.hidden=true;r.innerHTML=''}document.body.classList.remove('cm-lock');bkData=null;gcSt=null}
 async function bkExport(){const data=JSON.stringify({app:'tis-web',v:1,at:new Date().toISOString(),S:{...S,timer:null},C,M,IF}),name=`tis-web-sao-luu-${todayK()}.json`;
   if(window.claude){if(!CAP.dl){toast('Chưa tải được file ở đây, đợi vài giây rồi thử lại nha');return}try{await CAP.dl.save({filename:name,data});toast('Đã tải bản sao lưu ✦')}catch(e){if(!e||e.code!=='declined')toast('Chưa tải được file ở đây')}return}
   const u=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);toast('Đã tải bản sao lưu ✦')}
-async function bkChange(e){const t=e.target;if(t.dataset.b!=='imp'||!t.files||!t.files[0])return;
+async function bkChange(e){const t=e.target;if(t.dataset.b==='gcf'){const fl=[...(t.files||[])];t.value='';if(fl.length)gcFiles(fl);return}if(t.dataset.b!=='imp'||!t.files||!t.files[0])return;
   try{const d=JSON.parse(await t.files[0].text());if(!d||d.app!=='tis-web'||!d.S||typeof d.S!=='object')throw 0;bkData=d;
     $('bkInfo').textContent=`File sao lưu ngày ${String(d.at||'').slice(0,10)||'không rõ'}: ${(d.S.events||[]).length} buổi trong lịch, ${((d.C||{}).hw||[]).length} bài IELTS, ${((d.M||{}).items||[]).length} khoản tiền. Khôi phục sẽ ghi đè toàn bộ dữ liệu đang có ở đây.`;$('bkConf').hidden=false}
   catch(x){toast('File này không phải bản sao lưu của web')}t.value=''}
 async function bkClick(e){const b=e.target.closest('[data-b]');if(!b){if(e.target.id==='bkx')bkClose();return}const a=b.dataset.b;
-  if(a==='close'){bkClose();return}if(a==='exp'){bkExport();return}if(a==='no'){bkData=null;$('bkConf').hidden=true;return}
+  if(a==='close'){bkClose();return}if(a==='exp'){bkExport();return}if(a==='gc'||a==='gcback'){gcOpen();return}if(a==='gcgo'){gcApply();return}
+  if(a==='gcm'&&gcSt){gcSt.sel[b.dataset.k]=!gcSt.sel[b.dataset.k];gcPaint(false);return}if(a==='gcc'&&gcSt){const c=gcSt.cals[+b.dataset.i];if(c){c.on=!c.on;b.setAttribute('aria-pressed',c.on);gcCalc();gcPaint(true)}return}
+  if(a==='no'){bkData=null;$('bkConf').hidden=true;return}
   if(a==='yes'&&bkData){const d=bkData;S=merge(d.S);S.timer=null;C=cnorm(d.C);M=mnorm(d.M);IF=ifnorm(d.IF);cleanAssets();prevSnap=null;undoPre=null;save();csave();msave();await ifSave();bkClose();render();SFX.win();toast('Đã khôi phục dữ liệu ✦')}}
+/* ---------- nhập lịch từ Google Calendar (.ics / .zip) ---------- */
+let gcSt=null;
+const GCWD={MO:0,TU:1,WE:2,TH:3,FR:4,SA:5,SU:6},GCD=864e5;
+const gcHash=s=>{let h=2166136261;s=String(s);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
+const gcUn=s=>String(s||'').replace(/\\([\\,;nN])/g,(m,c)=>c==='n'||c==='N'?' ':c).replace(/\s+/g,' ').trim().normalize('NFC');
+const gcKey=t=>String(t||'').toLowerCase().replace(/\s*[\(:,·].*$/,'').trim();
+function gcDT(v,par){const m=String(v).trim().match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/i);if(!m)return null;
+  return{y:+m[1],mo:+m[2],d:+m[3],all:m[4]==null,h:+(m[4]||0),mi:+(m[5]||0),z:!!m[7],tz:(par&&par.TZID)||''}}
+const gcN=o=>Date.UTC(o.y,o.mo-1,o.d,o.h,o.mi);
+function gcDur(v){const m=String(v).trim().match(/^([+-])?P(?:(\d+)W)?(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/i);if(!m)return null;
+  return(m[1]==='-'?-1:1)*((+m[2]||0)*7*GCD+(+m[3]||0)*GCD+(+m[4]||0)*36e5+(+m[5]||0)*6e4+(+m[6]||0)*1e3)}
+const gcTzF={};
+function gcOff(tz,ms){try{const f=gcTzF[tz]||(gcTzF[tz]=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'})),p={};
+    for(const x of f.formatToParts(new Date(ms)))p[x.type]=+x.value;return Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute,p.second)-Math.floor(ms/1000)*1000}catch(e){return null}}
+/* giờ ghi trên lịch (n = giờ đó tính như UTC) -> thời điểm thật */
+function gcInst(n,o){if(o.z)return n;
+  if(o.tz){const a=gcOff(o.tz,n);if(a!=null){const b=gcOff(o.tz,n-a);return n-(b==null?a:b)}}
+  const d=new Date(n);return new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),d.getUTCHours(),d.getUTCMinutes()).getTime()}
+function gcParse(text){
+  const lines=String(text).replace(/^﻿/,'').replace(/\r\n?/g,'\n').replace(/\n[ \t]/g,'').split('\n'),evs=[];let name='',cur=null,depth=0;
+  for(const ln of lines){if(!ln)continue;let q=false,ci=-1;
+    for(let i=0;i<ln.length;i++){const ch=ln[i];if(ch==='"')q=!q;else if(ch===':'&&!q){ci=i;break}}
+    if(ci<0)continue;const hp=ln.slice(0,ci).split(';'),key=hp[0].toUpperCase(),val=ln.slice(ci+1),par={};
+    for(const p of hp.slice(1)){const j=p.indexOf('=');if(j>0)par[p.slice(0,j).toUpperCase()]=p.slice(j+1).replace(/^"|"$/g,'')}
+    if(key==='BEGIN'){if(cur)depth++;else if(val.trim().toUpperCase()==='VEVENT'){cur={ex:[]};depth=0}continue}
+    if(key==='END'){if(cur){if(depth>0)depth--;else{evs.push(cur);cur=null}}continue}
+    if(!cur){if(key==='X-WR-CALNAME')name=gcUn(val);continue}
+    if(depth>0)continue;
+    if(key==='SUMMARY')cur.title=gcUn(val);else if(key==='UID')cur.uid=val.trim();else if(key==='STATUS')cur.status=val.trim().toUpperCase();
+    else if(key==='DTSTART')cur.s=gcDT(val,par);else if(key==='DTEND')cur.e=gcDT(val,par);else if(key==='DURATION')cur.dur=gcDur(val);
+    else if(key==='RRULE')cur.rr=val.trim();else if(key==='RECURRENCE-ID')cur.rid=gcDT(val,par);
+    else if(key==='EXDATE')val.split(',').forEach(v=>{const d=gcDT(v,par);if(d)cur.ex.push(d)})}
+  return{name,evs}}
+/* bung buổi lặp lại: trả về các giờ bắt đầu (theo giờ ghi trên lịch) trong khoảng lo..hi */
+function gcRule(e,lo,hi){const R={};e.rr.split(';').forEach(p=>{const i=p.indexOf('=');if(i>0)R[p.slice(0,i).toUpperCase()]=p.slice(i+1)});
+  const D=GCD,n0=gcN(e.s),d0=Math.floor(n0/D),tod=n0-d0*D,iv=Math.max(1,parseInt(R.INTERVAL)||1),cnt=R.COUNT?parseInt(R.COUNT):Infinity,wd=x=>((x+3)%7+7)%7;
+  let untilN=Infinity,untilI=null;
+  if(R.UNTIL){const u=gcDT(R.UNTIL,{});if(u){if(u.all||e.s.all)untilN=Date.UTC(u.y,u.mo-1,u.d,23,59,59);else{untilI=(u.z?gcN(u):gcInst(gcN(u),{tz:e.s.tz}))+59999;untilN=gcN(u)+2*D}}}
+  const by=(R.BYDAY||'').split(',').map(s=>{const m=s.trim().match(/^([+-]?\d+)?(MO|TU|WE|TH|FR|SA|SU)$/i);return m?{n:+(m[1]||0),w:GCWD[m[2].toUpperCase()]}:null}).filter(Boolean);
+  const nums=k=>(R[k]||'').split(',').map(Number).filter(x=>x),bmd=nums('BYMONTHDAY'),bm=nums('BYMONTH').filter(x=>x>=1&&x<=12),bsp=nums('BYSETPOS');
+  const out=[];let c=0,g=0,stop=false;
+  const emit=day=>{if(stop)return;const n=day*D+tod;if(n<n0)return;if(n>untilN||c>=cnt||n>hi){stop=true;return}c++;if(n<lo)return;if(untilI!=null&&gcInst(n,e.s)>untilI){stop=true;return}out.push(n)};
+  const dim=(y,m)=>new Date(Date.UTC(y,m+1,0)).getUTCDate(),di=(y,m,d)=>Math.floor(Date.UTC(y,m,d)/D);
+  const mdays=(y,m)=>{const L=dim(y,m);let ds=[];
+    if(by.length){for(const b of by){const a=[];for(let d=1;d<=L;d++)if(wd(di(y,m,d))===b.w)a.push(d);
+        if(b.n>0){if(a[b.n-1])ds.push(a[b.n-1])}else if(b.n<0){if(a[a.length+b.n])ds.push(a[a.length+b.n])}else ds.push(...a)}
+      if(bmd.length)ds=ds.filter(d=>bmd.includes(d)||bmd.includes(d-L-1))}
+    else for(const x of(bmd.length?bmd:[new Date(n0).getUTCDate()])){const d=x>0?x:L+1+x;if(d>=1&&d<=L)ds.push(d)}
+    ds=[...new Set(ds)].sort((a,b)=>a-b);
+    if(bsp.length){const p=[];for(const s of bsp){const v=s>0?ds[s-1]:ds[ds.length+s];if(v!=null)p.push(v)}ds=[...new Set(p)].sort((a,b)=>a-b)}
+    return ds};
+  const f=(R.FREQ||'').toUpperCase(),s0=new Date(n0),y0=s0.getUTCFullYear(),m0=s0.getUTCMonth();
+  if(f==='DAILY'){const set=by.length?new Set(by.map(b=>b.w)):null;for(let k=0;!stop&&g++<30000;k++){const day=d0+k*iv;if(day*D+tod>hi)break;if(set&&!set.has(wd(day)))continue;emit(day)}}
+  else if(f==='WEEKLY'){const wk=GCWD[(R.WKST||'MO').toUpperCase()]??0,set=by.length?by.map(b=>b.w):[wd(d0)],ws=d0-((wd(d0)-wk+7)%7);
+    for(let k=0;!stop&&g++<6000;k++){const base=ws+k*iv*7;if(base*D>hi)break;for(let o=0;o<7&&!stop;o++){const day=base+o;if(day>=d0&&set.includes(wd(day)))emit(day)}}}
+  else if(f==='MONTHLY'){for(let k=0;!stop&&g++<3000;k++){const t=m0+k*iv,y=y0+Math.floor(t/12),m=t%12;if(Date.UTC(y,m,1)>hi)break;for(const d of mdays(y,m)){if(stop)break;emit(di(y,m,d))}}}
+  else if(f==='YEARLY'){const mm=bm.length?bm.map(x=>x-1).sort((a,b)=>a-b):[m0];for(let k=0;!stop&&g++<400;k++){const y=y0+k*iv;if(Date.UTC(y,0,1)>hi)break;for(const m of mm)for(const d of mdays(y,m)){if(stop)break;emit(di(y,m,d))}}}
+  else if(n0>=lo&&n0<=hi)out.push(n0);
+  return out}
+/* mọi buổi của một lịch trong khoảng w0..w1 (giờ máy), đã có id ổn định */
+function gcOccs(cal,w0,w1){const D=GCD,byU={},out=[];
+  for(const e of cal.evs)if(e.s&&e.rid&&e.uid)(byU[e.uid]=byU[e.uid]||[]).push(e.rid);
+  const xk=(x,tz)=>x.all?'D'+Math.floor(gcN(x)/D):gcInst(gcN(x),x.z||x.tz?x:{tz});
+  for(const e of cal.evs){if(!e.s||e.status==='CANCELLED')continue;
+    const all=e.s.all,n0=gcN(e.s),title=(e.title||'(Không có tên)').slice(0,90)+(all?' (cả ngày)':'');
+    let du=e.e?(all?gcN(e.e)-n0:gcInst(gcN(e.e),e.e.z||e.e.tz?e.e:{tz:e.s.tz})-gcInst(n0,e.s)):e.dur!=null?e.dur:all?D:0;
+    if(all)du=Math.max(D,du);
+    let starts=[n0];
+    if(e.rr&&!e.rid){const skip=new Set();e.ex.forEach(x=>skip.add(xk(x,e.s.tz)));(byU[e.uid]||[]).forEach(x=>skip.add(xk(x,e.s.tz)));
+      starts=gcRule(e,w0-2*D,w1+2*D).filter(n=>!skip.has('D'+Math.floor(n/D))&&(all||!skip.has(gcInst(n,e.s))))}
+    const uh=gcHash(e.uid||title+n0).slice(0,6);
+    for(const n of starts){
+      if(all){const base=Math.floor(n/D),days=Math.min(31,Math.max(1,Math.round(du/D)));
+        for(let i=0;i<days;i++){const u=new Date((base+i)*D),t=new Date(u.getUTCFullYear(),u.getUTCMonth(),u.getUTCDate());if(t<w0||t>=w1)continue;out.push({uh,date:iso(t),start:'',end:'',title})}}
+      else{const a=gcInst(n,e.s);if(a<w0||a>=w1)continue;const ds=new Date(a),de=new Date(a+du),date=iso(ds),st=pad(ds.getHours())+':'+pad(ds.getMinutes());
+        let en=du<=0?'':iso(de)!==date?'23:59':pad(de.getHours())+':'+pad(de.getMinutes());if(en===st)en='';
+        out.push({uh,date,start:st,end:en,title})}}}
+  out.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.start<b.start?-1:a.start>b.start?1:a.title<b.title?-1:a.title>b.title?1:0);
+  const used={};for(const o of out){let id='gc'+cal.h+'-'+o.uh+'-'+o.date.slice(2).replace(/-/g,'');used[id]=(used[id]||0)+1;if(used[id]>1)id+='-'+used[id];o.id=id;delete o.uh}
+  return out}
+async function gcUnzip(f){const buf=new Uint8Array(await f.arrayBuffer()),dv=new DataView(buf.buffer),out=[];let e=-1;
+  for(let i=buf.length-22;i>=Math.max(0,buf.length-65558);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw 0;const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);
+  for(let k=0;k<n&&p+46<=buf.length;k++){if(dv.getUint32(p,true)!==0x02014b50)break;
+    const meth=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true),nm=new TextDecoder().decode(buf.subarray(p+46,p+46+nl));
+    p+=46+nl+xl+cl;if(!/\.ics$/i.test(nm))continue;
+    const ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),data=buf.subarray(ds,ds+cs);
+    if(meth===0)out.push(new TextDecoder().decode(data));
+    else if(meth===8){if(typeof DecompressionStream==='undefined')throw'nozip';out.push(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text())}}
+  return out}
+function gcType(t){const k=gcKey(t),hit=gcSt&&gcSt.known[k];if(hit)return hit;
+  if(/ielts/i.test(t))return'ielts';if(/^(dạy|gia sư)/i.test(t))return'teach';
+  if(/cầu lông|healing|đi chơi|xem phim|cà phê|cafe|\bdate\b|sinh nhật|du lịch/i.test(t))return'heal';
+  if(/^(ôn|gym|tập) ?/i.test(t))return'other';
+  if(/\((lt|th)\)|^thi |kiểm tra|anh văn|lý thuyết|thực hành|^học |seminar|lâm sàng/i.test(t))return'school';
+  return'other'}
+function gcOpen(){const r=bkRoot();bkData=null;gcSt=null;r.hidden=false;document.body.classList.add('cm-lock');
+  r.innerHTML=`<div class="bkw gcw" role="dialog" aria-modal="true" aria-label="Nhập lịch từ Google Calendar"><button class="cmo-x" data-b="close" aria-label="Đóng">✕</button><h2>Nhập lịch từ Google Calendar</h2>
+   <ol class="gc-how"><li>Trên máy tính, mở <b>calendar.google.com</b></li><li>Bấm ⚙ rồi <b>Cài đặt → Nhập và xuất → Xuất</b></li><li>Chọn file vừa tải về (.zip hoặc .ics)</li></ol>
+   <label class="bk-imp">⬆ Chọn file lịch<input type="file" accept=".ics,.zip,text/calendar,application/zip" multiple data-b="gcf"></label>
+   <small>Web chỉ thêm buổi mới. Tick, nhật ký và các buổi ti tự thêm vẫn giữ nguyên.</small></div>`}
+async function gcFiles(fl){const texts=[];let nozip=false;
+  for(const f of fl){try{const hd=new Uint8Array(await f.slice(0,4).arrayBuffer());if(hd[0]===0x50&&hd[1]===0x4b)texts.push(...await gcUnzip(f));else texts.push(await f.text())}catch(e){if(e==='nozip')nozip=true}}
+  const now=new Date(),w0=new Date(now.getFullYear(),now.getMonth(),1).getTime(),w1=new Date(now.getFullYear(),now.getMonth()+6,1).getTime(),months=[],map=new Map();let seen=0;
+  for(let i=0;i<6;i++){const d=new Date(now.getFullYear(),now.getMonth()+i,1);months.push(d.getFullYear()+'-'+pad(d.getMonth()+1))}
+  for(const t of texts){if(!/BEGIN:VCALENDAR/i.test(t))continue;const c=gcParse(t),h=gcHash(c.name||'lich').slice(0,4);seen+=c.evs.length;
+    let x=map.get(h);if(!x){x={name:c.name,h,on:true,evs:[]};map.set(h,x)}x.evs.push(...c.evs)}
+  const cals=[...map.values()];cals.forEach(c=>{c.occ=gcOccs(c,w0,w1)});const live=cals.filter(c=>c.occ.length);
+  if(!live.length){toast(nozip?'Trình duyệt này chưa mở được file .zip. Ti giải nén rồi chọn file .ics nha.':seen?'File này không có buổi nào từ tháng này trở đi':'File này không phải file lịch (.ics hoặc .zip)');return}
+  const cnt={},known={};S.events.forEach(e=>{const k=gcKey(e.title);if(k){const c=cnt[k]=cnt[k]||{};c[e.type]=(c[e.type]||0)+1}});
+  for(const k in cnt)known[k]=Object.keys(cnt[k]).sort((a,b)=>cnt[k][b]-cnt[k][a])[0];
+  gcSt={cals:live,months,mset:new Set(months),sel:{},known,plan:{}};gcCalc();
+  months.forEach((k,i)=>{const p=gcSt.plan[k];gcSt.sel[k]=!!p&&i<3&&p.hand<20&&p.nw.length+p.up.length+p.rm.length>0});
+  gcShow()}
+/* so với lịch đang có: mới / đổi giờ / trùng / đã xoá trên Calendar, theo từng tháng */
+function gcCalc(){const st=gcSt,ex=new Map(S.events.map(e=>[e.id,e])),byD={},byW={},P={},on=st.cals.filter(c=>c.on),ids=new Set(),tk=todayK();
+  on.forEach(c=>c.occ.forEach(o=>ids.add(o.id)));
+  const mk=k=>P[k]||(P[k]={nw:[],up:[],rm:[],dup:0,same:0,hand:0});
+  for(const e of S.events){if(e.date&&!/^gc/.test(e.id)&&st.mset.has(e.date.slice(0,7)))mk(e.date.slice(0,7)).hand++;
+    if(ids.has(e.id))continue;if(e.date)(byD[e.date]=byD[e.date]||[]).push(e);else if(e.day!=null)(byW[e.day]=byW[e.day]||[]).push(e)}
+  for(const c of on)for(const o of c.occ){const p=mk(o.date.slice(0,7)),x=ex.get(o.id);
+    if(x){x.title!==o.title||x.start!==o.start||x.end!==o.end?p.up.push(o):p.same++;continue}
+    const l=(byD[o.date]||[]).concat(byW[dow(parse(o.date))]||[]),k=gcKey(o.title),ie=gcType(o.title)==='ielts';
+    if(l.some(y=>(y.start&&y.start===o.start)||gcKey(y.title)===k||(ie&&y.type==='ielts')))p.dup++;else p.nw.push(o)}
+  for(const c of on){const pre='gc'+c.h+'-';for(const e of S.events)if(e.date&&e.id.startsWith(pre)&&!ids.has(e.id)&&e.date>=tk&&st.mset.has(e.date.slice(0,7)))mk(e.date.slice(0,7)).rm.push(e)}
+  st.plan=P}
+function gcShow(){const r=bkRoot(),st=gcSt;
+  r.innerHTML=`<div class="bkw gcw gc2" role="dialog" aria-modal="true" aria-label="Chọn tháng muốn nhập"><button class="cmo-x" data-b="close" aria-label="Đóng">✕</button><h2>Chọn tháng muốn nhập</h2><p id="gcSum"></p>
+   ${st.cals.length>1?`<div class="gc-cals">${st.cals.map((c,i)=>`<button type="button" class="gc-cal" data-b="gcc" data-i="${i}" aria-pressed="${c.on}">${esc(c.name||'Lịch '+(i+1))}</button>`).join('')}</div>`:''}
+   <div class="gc-ms" id="gcMs"></div><p class="gc-note" id="gcNote" hidden></p>
+   <div class="gc-foot"><button class="main" data-b="gcgo" id="gcGo"></button><button class="mini ghost" data-b="gcback">Chọn file khác</button></div></div>`;gcPaint(true)}
+function gcPaint(full){const st=gcSt;if(!st)return;const P=st.plan,act=k=>P[k]?P[k].nw.length+P[k].up.length+P[k].rm.length:0,ms=st.months.filter(k=>P[k]&&act(k)+P[k].dup+P[k].same>0);
+  if(full)$('gcMs').innerHTML=ms.map(k=>{const p=P[k],a=act(k),[y,m]=k.split('-'),t=[p.nw.length?p.nw.length+' buổi mới':'',p.up.length?p.up.length+' buổi đổi':'',p.rm.length?'bỏ '+p.rm.length:''].filter(Boolean).join(' · ')||'đã có đủ';
+      return `<button type="button" class="gc-m" data-b="gcm" data-k="${k}" aria-pressed="${!!st.sel[k]&&a>0}" ${a?'':'disabled'}><i></i><b>Tháng ${+m}<small>${y}</small></b><span>${p.hand>=20&&a?'đã có lịch · ':''}${t}</span></button>`}).join('');
+  else document.querySelectorAll('#gcMs .gc-m').forEach(b=>b.setAttribute('aria-pressed',!!st.sel[b.dataset.k]&&act(b.dataset.k)>0));
+  const pick=ms.filter(k=>st.sel[k]&&act(k)>0),sum=f=>pick.reduce((s,k)=>s+f(P[k]),0),n=sum(p=>p.nw.length+p.up.length),r=sum(p=>p.rm.length),dup=sum(p=>p.dup),tot=st.cals.filter(c=>c.on).reduce((s,c)=>s+c.occ.length,0);
+  $('gcSum').textContent=ms.length?`File có ${tot} buổi trong ${ms.length} tháng. Tháng nào chọn thì web thêm buổi mới của tháng đó.`:'Chưa chọn lịch nào.';
+  const note=[r?`${r} buổi ti đã xoá trên Calendar sẽ được bỏ khỏi web.`:'',dup?`${dup} buổi trùng với buổi đã có nên bỏ qua.`:''].filter(Boolean).join(' ');$('gcNote').textContent=note;$('gcNote').hidden=!note;
+  $('gcGo').textContent=n?`Nhập ${n} buổi`:r?'Cập nhật lịch':'Chưa có gì để nhập';$('gcGo').disabled=!(n+r)}
+function gcApply(){const st=gcSt;if(!st)return;const P=st.plan;let nw=[],up=[],rm=[];
+  st.months.forEach(k=>{if(st.sel[k]&&P[k]){nw=nw.concat(P[k].nw);up=up.concat(P[k].up);rm=rm.concat(P[k].rm)}});
+  if(!nw.length&&!up.length&&!rm.length)return;undoPre=JSON.stringify([S,C,M]);
+  if(rm.length){const s=new Set(rm.map(e=>e.id));S.events=S.events.filter(e=>!s.has(e.id))}
+  for(const o of up){const x=S.events.find(e=>e.id===o.id);if(x){x.title=o.title;x.start=o.start;x.end=o.end}}
+  for(const o of nw)S.events.push({id:o.id,title:o.title,type:gcType(o.title),date:o.date,day:null,start:o.start,end:o.end});
+  const tk=todayK(),all=nw.concat(up).map(o=>o.date).sort(),first=all.find(d=>d>=tk)||all[0];
+  if(first){const d=parse(first),t=new Date();selDay=dow(d);weekOff=Math.round((add(d,-dow(d))-add(parse(iso(t)),-dow(t)))/6048e5)}
+  bkClose();save();if(page()!=='lich')location.hash='lich';else render();SFX.win();
+  toast('Đã '+[nw.length?`thêm ${nw.length} buổi`:'',up.length?`cập nhật ${up.length} buổi`:'',rm.length?`bỏ ${rm.length} buổi`:''].filter(Boolean).join(', ')+' ✦',1)}
 const mItems=()=>M.items.filter(i=>mAcc==='all'||(i.acc||'wallet')===mAcc);
 const sgnV=i=>i.t==='thu'||(i.t==='tk'&&i.c==='Rút tiết kiệm')?1:-1;
 const thumb=(i,cls='')=>i.img?`<img class="${cls}" src="${blob(i.img)}" alt="" loading="lazy">`:`<span class="stk-e ${cls}" style="--cc:${mcm(i.c)[1]}">${mcm(i.c)[0]}</span>`;
@@ -3645,7 +3822,7 @@ $('view').addEventListener('pointerdown',e=>{if(e.target.closest('#wheel'))whX=[
 let whSw=0;addEventListener('pointerup',e=>{if(!whX)return;const dx=e.clientX-whX[0],dy=e.clientY-whX[1];whX=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){whSw=Date.now();rgUser=Date.now();ringTo(ringRot+(dx<0?1:-1))}});
 $('view').addEventListener('keydown',e=>{if(!e.target.closest('#wheel'))return;if(e.key==='ArrowRight'){e.preventDefault();rgUser=Date.now();ringTo(ringRot+1)}if(e.key==='ArrowLeft'){e.preventDefault();rgUser=Date.now();ringTo(ringRot-1)}if(e.key==='Enter'&&e.target.classList.contains('rc')){go(WH[whI][0])}});
 $('view').addEventListener('click',ev=>{
-  const b=ev.target.closest('[data-a]');if(!b)return;const{a,id}=b.dataset;if(a&&a.startsWith('cm')){cmAct(a,b);return}if(a==='ifOpen'){ifOpenWin();return}if(a==='macClose'||a==='macMin'){macLeave(a==='macClose');return}if(a==='macMax'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>toast('Trình duyệt chưa cho bật toàn màn hình ở đây'))}catch(x){}return}acted=true;if(!['vShow','rday','month','day','pick','week','goJ','goIelts','new','edit'].includes(a))undoPre=JSON.stringify([S,C,M]);
+  const b=ev.target.closest('[data-a]');if(!b)return;const{a,id}=b.dataset;if(a&&a.startsWith('cm')){cmAct(a,b);return}if(a==='ifOpen'){ifOpenWin();return}if(a==='gcOpen'){gcOpen();return}if(a==='macClose'||a==='macMin'){macLeave(a==='macClose');return}if(a==='macMax'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>toast('Trình duyệt chưa cho bật toàn màn hình ở đây'))}catch(x){}return}acted=true;if(!['vShow','rday','month','day','pick','week','goJ','goIelts','new','edit'].includes(a))undoPre=JSON.stringify([S,C,M]);
   if(a==='tick')burst(b,'+10');if(a==='vYes'||a==='bed'||a==='mood'||(a==='study'&&+b.dataset.m>0))burst(b,a==='study'?'+'+b.dataset.m+"'":'');
   if(a==='vYes')pendingSfx='done';if(a==='vNo')pendingSfx='undo';
   if(a==='new')return openForm(null,b.dataset.date);
