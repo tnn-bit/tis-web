@@ -3323,9 +3323,6 @@ function dpCalc(){const P=M.plan;if(!P)return null;const ms=dpRange(P.from,P.to)
           if(yes){r.dp++;o.paid+=x;paid+=x}else o.nLeft++;if(!free||ym>free.ym||(ym===free.ym&&l.day>free.day))free={ym,day:l.day,name:l.name}}}}
     r.net=r.inc-r.debt-r.out+r.flex;r.plan=bal+r.net;r.real=P.real[ym];bal=r.real!=null?r.real:r.plan;r.bal=bal;rows.push(r);byM[ym]=r;if(!min||bal<min.bal)min=r}
   return{P,ms,rows,byM,L,def,log,total,paid,left:total-paid,flex,free,min,end:bal,cur:todayK().slice(0,7)}}
-function dpNext(c){const d=new Date().getDate();
-  for(const ym of[c.cur,dpAdd(c.cur,1)]){const r=c.byM[ym];if(!r)continue;const l=c.P.lines.filter(l=>l.kind==='debt'&&r.v[l.id]>0&&!r.pd[l.id]).sort((a,b)=>(a.day||99)-(b.day||99));if(!l.length)continue;
-    const late=ym===c.cur?l.find(q=>q.day>0&&q.day<d):null,x=late||l[0];return{ym,name:x.name,day:x.day,amt:r.v[x.id],late:!!late}}return null}
 function dpOut(c){const o={},cl=n=>n<0?'neg':n>0?'pos':'',P=c.P;
   o.left={t:kf(c.left)};o.leftsub={t:c.total?`đã trả ${kf(c.paid)} trên ${kf(c.total)}`:'chưa có khoản nợ nào'};o.prog={w:(c.total?c.paid/c.total*100:0).toFixed(1)+'%'};
   o.free={t:c.left&&c.free?(c.free.day?c.free.day+'/':'')+dpLbl(c.free.ym):c.total?'Hết nợ rồi ✦':'—'};o.freesub={t:c.left&&c.free?'kỳ cuối '+c.free.name:''};
@@ -3347,10 +3344,8 @@ function dpSync(){if(!dpOn||!M.plan)return;const c=dpC=dpCalc(),o=dpO=dpOut(c);
   document.querySelectorAll('#dpx [data-o]').forEach(el=>{const x=o[el.dataset.o];if(!x)return;if(x.t!=null&&el.textContent!==x.t)el.textContent=x.t;if(x.c!=null)el.className=((el.dataset.b||'')+' '+x.c).trim();if(x.w!=null)el.style.width=x.w;if(x.ph!=null)el.placeholder=x.ph});
   const ch=$('dpChart');if(ch)ch.innerHTML=dpChart(c);
   document.querySelectorAll('#dpx .dp-ck[data-d="paid"]').forEach(b=>{const r=c.byM[b.dataset.m];b.setAttribute('aria-pressed',!!(r&&r.pd[b.dataset.l]))})}
-function dpCard(){const c=dpCalc();let sub='Chưa có kế hoạch. Bấm để tạo hoặc nhập từ file.',bar='';
-  if(c){const nx=dpNext(c);sub=c.total?`Còn phải trả <b>${kf(c.left)}</b>`+(nx?` · ${nx.late?'quá hạn':'hạn tới'} ${nx.day?nx.day+'/':'tháng '}${+nx.ym.slice(5)} ${esc(nx.name)} ${dpS(nx.amt)}đ`:c.left?'':' · hết nợ rồi ✦'):'Chưa có khoản nợ nào trong kế hoạch.';
-    if(c.total)bar=`<i class="sp-bar"><i style="width:${(c.paid/c.total*100).toFixed(1)}%"></i></i>`}
-  return `<section class="dp-card full"><button type="button" class="dp-open" data-a="dpOpen" aria-label="Mở folder kế hoạch trả nợ">${DOGFOLDER()}<span><b>Nuôi Cá</b><small>${sub}</small>${bar}</span><em aria-hidden="true">›</em></button></section>`}
+function dpCard(){const c=dpCalc(),bar=c&&c.total?`<i class="sp-bar"><i style="width:${(c.paid/c.total*100).toFixed(1)}%"></i></i>`:'';
+  return `<section class="dp-card full"><button type="button" class="dp-open" data-a="dpOpen" aria-label="Mở folder Nuôi Cá">${DOGFOLDER()}<span><b>Nuôi Cá</b>${bar}</span><em aria-hidden="true">›</em></button></section>`}
 function dpRoot(){let r=$('dpx');if(!r){r=document.createElement('div');r.id='dpx';document.body.append(r);r.addEventListener('click',dpClick);r.addEventListener('change',dpChange);
     r.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='dpNewT'){e.preventDefault();dpTodoAdd()}else if(e.key==='Enter'&&e.target.tagName==='INPUT')e.target.blur()})}return r}
 function dpOpen(){dpOn=true;dpArm='';const r=dpRoot();r.hidden=false;document.body.classList.add('cm-lock');dpPaint(true);SFX.pop()}
