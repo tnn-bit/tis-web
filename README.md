@@ -1,0 +1,33 @@
+# ti's web
+
+Trang quản lý cá nhân của ti: lịch trong ngày, góc IELTS (bài tập, thư mục file, focus kiểu pomodoro), sổ tiền kiểu chụp ảnh, giấc ngủ, nhật ký và lộ trình du học.
+
+Cả trang nằm trong một file `index.html`, không cần cài đặt hay build.
+
+## Các file
+
+| File | Việc của nó |
+| --- | --- |
+| `index.html` | Toàn bộ giao diện, hiệu ứng và tính năng |
+| `manifest.webmanifest`, `icon-*.png` | Để cài trang thành ứng dụng trong Chrome |
+| `sw.js` | Lưu sẵn trang để mở được khi mất mạng |
+| `.nojekyll` | Báo GitHub Pages phục vụ file nguyên trạng |
+
+## Đưa lên mạng bằng GitHub Pages
+
+1. Vào **Settings → Pages** của repo.
+2. Ở mục **Build and deployment**, chọn **Deploy from a branch**, nhánh `main`, thư mục `/ (root)`, rồi bấm **Save**.
+3. Đợi khoảng một phút. Trang sẽ ở địa chỉ `https://<tên-tài-khoản>.github.io/<tên-repo>/`.
+
+Mở địa chỉ đó bằng Chrome, bấm biểu tượng cài đặt ở cuối thanh địa chỉ (hoặc ⋮ → *Truyền, lưu và chia sẻ* → *Cài đặt trang dưới dạng ứng dụng*) để có biểu tượng riêng.
+
+## Dữ liệu được lưu ở đâu
+
+- **Bản web riêng (repo này):** mọi dữ liệu nằm trong trình duyệt đang dùng (localStorage, ảnh và file trong IndexedDB). Không có gì được gửi lên máy chủ. Đổi máy hoặc xoá dữ liệu trình duyệt là mất, nên thỉnh thoảng bấm **⇅ Sao lưu** ở góc trên để tải file dự phòng.
+- **Bản trong Claude:** dữ liệu đồng bộ theo tài khoản Claude. Chỉ bản này mới nhận được bài từ cô IELTS và trợ lý lịch.
+
+Chuyển dữ liệu giữa hai bản: bấm **⇅ Sao lưu → Tải bản sao lưu** ở bản này, rồi **Khôi phục từ file sao lưu** ở bản kia. Ảnh và file trong thư mục không đi theo bản sao lưu.
+
+## Riêng tư
+
+Code trong repo không chứa dữ liệu cá nhân. Đừng đưa file sao lưu (`tis-web-sao-luu-*.json`) vào repo: file `.gitignore` đã chặn sẵn.
