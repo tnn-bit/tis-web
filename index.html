@@ -3350,13 +3350,13 @@ function dpSync(){if(!dpOn||!M.plan)return;const c=dpC=dpCalc(),o=dpO=dpOut(c);
 function dpCard(){const c=dpCalc();let sub='Chưa có kế hoạch. Bấm để tạo hoặc nhập từ file.',bar='';
   if(c){const nx=dpNext(c);sub=c.total?`Còn phải trả <b>${kf(c.left)}</b>`+(nx?` · ${nx.late?'quá hạn':'hạn tới'} ${nx.day?nx.day+'/':'tháng '}${+nx.ym.slice(5)} ${esc(nx.name)} ${dpS(nx.amt)}đ`:c.left?'':' · hết nợ rồi ✦'):'Chưa có khoản nợ nào trong kế hoạch.';
     if(c.total)bar=`<i class="sp-bar"><i style="width:${(c.paid/c.total*100).toFixed(1)}%"></i></i>`}
-  return `<section class="dp-card full"><button type="button" class="dp-open" data-a="dpOpen" aria-label="Mở folder kế hoạch trả nợ">${DOGFOLDER()}<span><b>Kế hoạch trả nợ</b><small>${sub}</small>${bar}</span><em aria-hidden="true">›</em></button></section>`}
+  return `<section class="dp-card full"><button type="button" class="dp-open" data-a="dpOpen" aria-label="Mở folder kế hoạch trả nợ">${DOGFOLDER()}<span><b>Nuôi Cá</b><small>${sub}</small>${bar}</span><em aria-hidden="true">›</em></button></section>`}
 function dpRoot(){let r=$('dpx');if(!r){r=document.createElement('div');r.id='dpx';document.body.append(r);r.addEventListener('click',dpClick);r.addEventListener('change',dpChange);
     r.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='dpNewT'){e.preventDefault();dpTodoAdd()}else if(e.key==='Enter'&&e.target.tagName==='INPUT')e.target.blur()})}return r}
 function dpOpen(){dpOn=true;dpArm='';const r=dpRoot();r.hidden=false;document.body.classList.add('cm-lock');dpPaint(true);SFX.pop()}
 function dpClose(){dpOn=false;const r=$('dpx');if(r){r.hidden=true;r.innerHTML=''}document.body.classList.remove('cm-lock');if(ready)render()}
 function dpPaint(an){if(!dpOn)return;const r=dpRoot(),P=M.plan;if(P){dpC=dpCalc();dpO=dpOut(dpC)}
-  r.innerHTML=`<div class="ifw dpw${an?' op':''}" role="dialog" aria-modal="true" aria-label="Kế hoạch trả nợ"><div class="ifw-bar"><button class="tl r" data-d="close" aria-label="Đóng folder"></button><span class="tl y"></span><span class="tl g"></span><b>${DOGFOLDER()} Kế hoạch trả nợ</b></div>
+  r.innerHTML=`<div class="ifw dpw${an?' op':''}" role="dialog" aria-modal="true" aria-label="Kế hoạch trả nợ"><div class="ifw-bar"><button class="tl r" data-d="close" aria-label="Đóng folder"></button><span class="tl y"></span><span class="tl g"></span><b>${DOGFOLDER()} Nuôi Cá</b></div>
    ${P?`<div class="dp-nav">${DPTABS.map(([v,t])=>`<button type="button" data-d="tab" data-v="${v}" aria-pressed="${dpTab===v}">${t}</button>`).join('')}</div>`:''}<div class="dp-body" id="dpBody">${P?dpBodyHTML():dpEmpty()}</div></div>`}
 const dpBodyHTML=()=>({tq:dpTQ,thang:dpMonths,khoan:dpLines,day:dpTeach,viec:dpTodo}[dpTab]||dpTQ)();
 function dpBody(keep){const b=$('dpBody');if(!b||!M.plan)return dpPaint();const st=b.scrollTop;dpC=dpCalc();dpO=dpOut(dpC);b.innerHTML=dpBodyHTML();b.scrollTop=keep?st:0;
