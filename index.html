@@ -2023,8 +2023,10 @@ body:not([data-page="hom-nay"]) #view.enter{animation:macin .45s cubic-bezier(.2
 .gd-sg small{font:800 9.5px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--txt3)!important}
 .gd-sg b{font:700 24px/1 var(--display);color:#fff!important}
 .gd-rows{display:flex;flex-direction:column}
-.gd-r{display:grid;grid-template-columns:40px minmax(0,1fr) 66px 96px;align-items:center;gap:6px 10px;padding:9px 0;border-top:1px dashed #ffffff1a}
-.gd-r:first-child{border-top:0}
+.gd-r,.gd-hd{display:grid;grid-template-columns:40px minmax(0,1fr) 66px 74px 112px 112px;align-items:center;gap:6px 10px}
+.gd-r{padding:9px 0;border-top:1px dashed #ffffff1a}
+.gd-hd{padding:0 0 6px}.gd-hd span{font:800 9.5px/1.25 var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--txt3)!important;text-align:right}.gd-hd span:nth-child(2){text-align:left}.gd-hd span:nth-child(3){text-align:center}
+.gd-inf{display:contents}
 .gd-r.off{opacity:.6}
 .gd-bd{width:40px!important;height:40px!important;min-width:0!important;min-height:0!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center;font:700 15px/1 var(--display)!important;background:var(--gc,#ffffff1c)!important;color:#241a4d!important;border:0!important;box-shadow:none!important;transition:none!important;transform:none!important}
 button.gd-bd{cursor:pointer}
@@ -2033,8 +2035,8 @@ button.gd-bd{cursor:pointer}
 .gd-bd.wait{background:#ffffff1c!important;color:#a9eab5!important}.gd-bd.off{background:#ffffff14!important;color:var(--txt3)!important}
 .gd-nm{display:flex!important;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;text-align:left;padding:2px 0!important;min-height:0!important;background:transparent!important;border:0!important;border-radius:8px!important;box-shadow:none!important;color:var(--txt)!important;transition:none!important;transform:none!important;cursor:pointer}
 .gd-nm b{font:800 13.5px/1.35 var(--body);color:#fff!important}.gd-nm small{font:700 11px var(--body);color:var(--txt3)!important}
-.gd-rs{font:800 12px/1.3 var(--body);color:var(--gc,var(--txt2))!important;text-align:right}
-.gd-rs.need{color:var(--st)!important}.gd-rs.wait{color:#a9eab5!important}
+.gd-rs,.gd-ny,.gd-ng{font:800 12.5px/1.3 var(--body);color:var(--gc,var(--txt2))!important;text-align:right;font-variant-numeric:tabular-nums}
+.gd-rs.wait{color:#a9eab5!important}.gd-ny.late,.gd-ng.late{color:var(--txt3)!important;font-weight:700}
 .gd-ce{grid-column:1/-1;padding:4px 0 6px}.gd-ce[hidden]{display:none}
 .gd-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 .gd-fields label,.gd-fl{display:flex;flex-direction:column;gap:5px;font:800 12px var(--body);color:var(--txt2)!important;min-width:0}
@@ -2059,7 +2061,8 @@ button.gd-bd{cursor:pointer}
 .gd-imp{position:relative;display:block;text-align:center;padding:12px;border-radius:999px;border:1px dashed #ffffff55;font:800 14px var(--body);color:var(--pk)!important;cursor:pointer}
 .gd-imp input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .gd-empty{align-items:center;text-align:center;padding:30px 20px}.gd-empty p{margin:0;max-width:340px;font:700 13.5px/1.55 var(--body);color:var(--txt2)!important}.gd-empty .gd-imp{width:100%;max-width:340px}
-@media (max-width:560px){.gd-sec{padding:16px 14px 14px;border-radius:24px}.gd-r{grid-template-columns:38px minmax(0,1fr) 60px;grid-template-areas:"bd nm sc" "bd rs sc" "ce ce ce";gap:2px 9px}.gd-bd{grid-area:bd;width:38px!important;height:38px!important}.gd-nm{grid-area:nm}.gd-sc{grid-area:sc}.gd-rs{grid-area:rs;text-align:left}.gd-ce{grid-area:ce;padding-top:8px}.gd-bun{width:78px}.gd-side{margin-left:0;align-items:flex-start;text-align:left;flex-basis:100%}.gd-seg{margin-left:0}}
+@media (max-width:1040px){.gd-hd{display:none}.gd-r{grid-template-columns:38px minmax(0,1fr) 60px;grid-template-areas:"bd nm sc" "bd inf sc" "ce ce ce";gap:2px 9px}.gd-bd{grid-area:bd;width:38px!important;height:38px!important}.gd-nm{grid-area:nm}.gd-sc{grid-area:sc}.gd-inf{grid-area:inf;display:flex;flex-wrap:wrap;gap:1px 12px}.gd-inf span{text-align:left}.gd-inf span:empty{display:none}.gd-ny:not(:empty)::before{content:"năm: ";color:var(--txt3);font-weight:700}.gd-ng:not(:empty)::before{content:"tốt nghiệp: ";color:var(--txt3);font-weight:700}.gd-ce{grid-area:ce;padding-top:8px}}
+@media (max-width:560px){.gd-sec{padding:16px 14px 14px;border-radius:24px}.gd-bun{width:78px}.gd-side{margin-left:0;align-items:flex-start;text-align:left;flex-basis:100%}.gd-seg{margin-left:0}}
 /* folder Cá: kế hoạch trả nợ */
 .dp-card{padding:0!important;margin-top:8px;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .dp-card::before,.dp-card::after{display:none!important}
@@ -4061,6 +4064,7 @@ const GDSC={'8':[['A',8.5,4],['B+',8,3.5],['B',7,3],['C+',6.5,2.5],['C',5.5,2],[
  '9':[['A+',9.5,4],['A',8.5,4],['B+',8,3.5],['B',7,3],['C+',6.5,2.5],['C',5.5,2],['D+',5,1.5],['D',4,1],['F',0,0]],
  '5':[['A',8.5,4],['B',7,3],['C',5.5,2],['D',4,1],['F',0,0]]},
  GDSN={'8':'A · B+ · B · C+ · C · D+ · D · F','9':'A+ · A · B+ · B · C+ · C · D+ · D · F','5':'A · B · C · D · F (không có B+, C+)'};
+const GDXS=3.6;
 let gdY=null,gdBound='lo',gdOpenC=null,gdMode='',gdArm='',gdO={},gdC=null;
 const gdF=(n,d=2)=>n.toFixed(d).replace('.',',');
 const gdG=n=>String(Math.round(n*100)/100).replace('.',',');
@@ -4074,7 +4078,7 @@ function gdNorm(g){if(!g||typeof g!=='object'||!Array.isArray(g.sems))return nul
   const goals={};for(const[y,v]of Object.entries(g.goals&&typeof g.goals==='object'?g.goals:{})){const lo=+((v||{}).lo),hi=+((v||{}).hi);if(/^\d+$/.test(y)&&isFinite(lo)&&lo>0&&lo<=4)goals[y]={lo:Math.round(lo*100)/100,hi:isFinite(hi)&&hi>=lo&&hi<=4?Math.round(hi*100)/100:Math.round(lo*100)/100}}
   return{v:1,scale:GDSC[g.scale]?g.scale:'8',sems,goals}}
 function gdCalc(G=S.grades){if(!G)return null;const T=GDSC[G.scale],ltr=x=>T.find(r=>x>=r[1])||T[T.length-1],byL=Object.fromEntries(T.map(r=>[r[0],r]));
-  const sems=G.sems.map(s=>{const on=s.courses.filter(c=>!c.off&&c.tc>0),gr=on.filter(c=>c.score!=null),un=Math.max(0,s.tc-s.courses.reduce((a,c)=>a+c.tc,0));
+  const sems=G.sems.map(s=>{const on=s.courses.filter(c=>!c.off&&c.tc>0),gr=on.filter(c=>c.score!=null),un=Math.max(0,s.tc-on.reduce((a,c)=>a+c.tc,0));
     let tc=on.reduce((a,c)=>a+c.tc,0)+un,gtc=gr.reduce((a,c)=>a+c.tc,0),pts=gr.reduce((a,c)=>a+ltr(c.score)[2]*c.tc,0),man=false;
     if(!s.courses.length&&s.gpa!=null&&s.tc>0){gtc=s.tc;pts=s.gpa*s.tc;man=true}
     return{s,y:Math.ceil(s.n/2),tc,gtc,pts,un:man?0:un,man,gpa:gtc?pts/gtc:null,todo:on.filter(c=>c.score==null)}});
@@ -4087,30 +4091,39 @@ function gdPlan(c,a,tg){const A=c.A,B=c.B,R=a.tc-a.gtc,need=tg*a.tc-a.pts,max=a.
   for(const x of todo.filter(x=>!aims[x.id]).sort((p,q)=>p.tc-q.tc)){const cost=(4-B[2])*x.tc;if(sl>=cost-1e-9){aims[x.id]=B[0];sl-=cost}else aims[x.id]=A[0]}
   const proj=a.tc?(a.pts+todo.reduce((s,x)=>s+c.byL[aims[x.id]][2]*x.tc,0)+4*(a.un+wait.reduce((s,x)=>s+x.tc,0)))/a.tc:null;
   return{R,need,avg:R>0?need/R:null,max,slack,aims,proj,wait,todo,allowB:Math.max(0,slack)/(4-B[2])}}
-function gdLines(c,y,g,tg,p){const a=c.Y[y],A=c.A,B=c.B,nm='năm '+y;if(!a)return['','','',''];
-  if(!g)return['Chưa đặt mục tiêu cho năm này. Điền hai ô bên trên, ví dụ từ 3,6 đến 3,7, web sẽ tính mỗi môn cần bao nhiêu điểm.','','',''];
+function gdLines(c,y,g,tg,p){const a=c.Y[y],A=c.A,B=c.B,nm='năm '+y,lo=g?g.lo:GDXS,xs=Math.abs(tg-GDXS)<1e-9?' (xuất sắc)':'';if(!a)return['','','',''];
   let p1,p2='',p3='',p4='';
   if(!a.tc)p1='Chưa có môn nào trong năm này.';
-  else if(p.R<=0)p1=a.gpa>=g.lo-1e-9?`Đã có đủ điểm cả ${nm}: GPA ${gdF(a.gpa)}, đạt mục tiêu ✓`:`Đã có đủ điểm cả ${nm}: GPA ${gdF(a.gpa)}, chưa tới ${gdG(g.lo)}.`;
-  else if(p.slack<-1e-9)p1=`Không còn chạm được ${gdG(tg)}: kể cả ${A[0]} hết ${gdT(p.R)} tín chỉ còn lại thì cao nhất là ${gdF(p.max)}.`;
-  else{p1=`Còn ${gdT(p.R)} tín chỉ chưa có điểm. Để ${nm} đạt ${gdG(tg)}, phần này cần trung bình từ ${gdF(Math.max(0,p.avg))} trên 4.`;
+  else if(p.R<=0)p1=a.gpa>=lo-1e-9?`Đã có đủ điểm cả ${nm}: GPA ${gdF(a.gpa)}, đạt mục tiêu ${gdG(lo)} ✓`:`Đã có đủ điểm cả ${nm}: GPA ${gdF(a.gpa)}, chưa tới ${gdG(lo)}.`;
+  else if(p.slack<-1e-9)p1=`Năm ${y} không còn chạm được ${gdG(tg)}${xs}: kể cả ${A[0]} hết ${gdT(p.R)} tín chỉ còn lại thì cao nhất là ${gdF(p.max)}.`;
+  else{p1=`Còn ${gdT(p.R)} tín chỉ chưa có điểm. Để ${nm} đạt ${gdG(tg)}${xs}, phần này cần trung bình từ ${gdF(Math.max(0,p.avg))} trên 4.`;
     p2=p.avg<=B[2]+1e-9?`Tức là mọi môn còn lại từ ${B[0]} (${gdF(B[1],1)} điểm) trở lên là đủ.`:`Tức là được tối đa ${gdT(Math.floor(p.allowB+1e-9))} tín chỉ ở mức ${B[0]} (${gdF(B[1],1)} đến ${gdF(A[1]-.1,1)}), phần còn lại phải ${A[0]} (từ ${gdF(A[1],1)}).`;
     if(p.todo.length)p3=p.proj>=tg-1e-9?`Nếu đạt đúng mức ghi ở từng môn bên dưới: GPA ${nm} là ${gdF(p.proj)}${p.wait.length||a.un?' (đã gồm phần tạm tính ở lưu ý dưới)':''}.`:`Với các mức ti đang chọn bên dưới, GPA ${nm} chỉ tới ${gdF(p.proj)}, chưa đủ ${gdG(tg)}.`}
   const w=[];if(p.wait.length)w.push(`${p.wait.length} môn đã có điểm trên cổng nhưng chưa nhập`);if(a.un)w.push(`${gdT(a.un)} tín chỉ chưa có tên môn`);
   if(w.length&&p.R>0)p4=`Lưu ý: ${w.join(' và ')} đang tạm tính là ${A[0]}. Nhập đủ thì web mới tính đúng.`;
   return[p1,p2,p3,p4]}
-function gdOut(c){const o={},G=c.G,y=gdY,a=y==='all'?c.all:c.Y[y],g=y==='all'?null:G.goals[y],tg=g?(gdBound==='hi'?g.hi:g.lo):null,p=g&&a?gdPlan(c,a,tg):null;
+function gdGradLines(c,p){const a=c.all,A=c.A,B=c.B;if(!a.tc)return['','',''];
+  const q1=`Đang có điểm ${gdT(a.gtc)}/${gdT(a.tc)} tín chỉ, GPA tích luỹ ${a.gpa!=null?gdF(a.gpa):'chưa có'}.`;let q2,q3='';
+  if(p.R<=0)q2=a.gpa>=GDXS-1e-9?'Đã đủ điểm toàn khoá và đạt mức xuất sắc ✓':`Đã đủ điểm toàn khoá, chưa tới ${gdG(GDXS)}.`;
+  else if(p.slack<-1e-9)q2=`Không còn chạm được ${gdG(GDXS)}: kể cả ${A[0]} hết ${gdT(p.R)} tín chỉ còn lại thì cao nhất là ${gdF(p.max)}.`;
+  else q2=`Để tốt nghiệp xuất sắc (từ ${gdG(GDXS)}), ${gdT(p.R)} tín chỉ còn lại cần trung bình từ ${gdF(Math.max(0,p.avg))} trên 4: tối đa ${gdT(Math.floor(p.allowB+1e-9))} tín chỉ ${B[0]}, còn lại phải ${A[0]}. Cao nhất còn đạt được là ${gdF(p.max)}.`;
+  const w=[];if(p.wait.length)w.push(`${p.wait.length} môn đã có điểm nhưng chưa nhập`);if(a.un)w.push(`${gdT(a.un)} tín chỉ chưa có tên môn`);
+  if(w.length&&p.R>0)q3=`Lưu ý: ${w.join(' và ')} đang tạm tính là ${A[0]}.`;
+  return[q1,q2,q3]}
+function gdOut(c){const o={},G=c.G,y=gdY,a=y==='all'?c.all:c.Y[y],g=y==='all'?null:G.goals[y],eff=q=>{const x=G.goals[q];return x?(gdBound==='hi'?x.hi:x.lo):GDXS},P={};
+  c.years.forEach(q=>{P[q]=gdPlan(c,c.Y[q],eff(q));o['hy:'+q]={t:`Để năm ${q} đạt ${gdG(eff(q))}`}});const PG=gdPlan(c,c.all,GDXS);
   o.ttl={t:y==='all'?'GPA tất cả các kỳ':'GPA năm '+y};o.gpa={t:a&&a.gpa!=null?gdF(a.gpa):'—'};o.rank={t:a&&a.gpa!=null?gdRank(a.gpa):'chưa có điểm',c:a&&a.gpa!=null?(a.gpa>=3.6?'r1':a.gpa>=3.2?'r2':'r3'):'r0'};
   o.tcd={t:a?`${gdT(a.gtc)}/${gdT(a.tc)} tín chỉ đã có điểm`:''};o.cum={t:c.all.gpa!=null?gdF(c.all.gpa):'—'};
-  (y==='all'?['','','','']:gdLines(c,y,g,tg,p)).forEach((t,i)=>{o['p'+(i+1)]={t}});
-  for(const x of c.sems){const s=x.s;o['sg:'+s.id]={t:x.gpa!=null?gdF(x.gpa):'—'};o['ss:'+s.id]={t:`${gdT(x.gtc)}/${gdT(x.tc)} tín chỉ có điểm`};
+  (y==='all'||!P[y]?['','','','']:gdLines(c,y,g,eff(y),P[y])).forEach((t,i)=>{o['p'+(i+1)]={t}});
+  gdGradLines(c,PG).forEach((t,i)=>{o['q'+(i+1)]={t}});
+  const need=(pl,id)=>{if(!(id in pl.aims))return{t:'',c:''};if(pl.slack<-1e-9)return{t:'không kịp',c:'late'};const r=c.byL[pl.aims[id]];return{t:'≥ '+gdF(r[1],1),c:gdCls(r[0])}};
+  for(const x of c.sems){const s=x.s,pl=P[x.y];o['sg:'+s.id]={t:x.gpa!=null?gdF(x.gpa):'—'};o['ss:'+s.id]={t:`${gdT(x.gtc)}/${gdT(x.tc)} tín chỉ có điểm`};
     o['su:'+s.id]={t:x.un?`Còn ${gdT(x.un)} tín chỉ chưa có tên môn. Bấm "Thêm môn" để điền.`:x.man?'Kỳ này đang dùng GPA nhập tay.':''};
-    for(const k of s.courses){const id=k.id;
+    for(const k of s.courses){const id=k.id;o['ny:'+id]={t:'',c:''};o['ng:'+id]={t:'',c:''};
       if(k.off){o['bd:'+id]={t:'–',c:'off'};o['rs:'+id]={t:'không tính GPA',c:''};continue}
       if(k.score!=null){const r=c.ltr(k.score);o['bd:'+id]={t:r[0],c:gdCls(r[0])};o['rs:'+id]={t:gdF(r[2],1)+' hệ 4',c:gdCls(r[0])};continue}
       if(k.pass){o['bd:'+id]={t:'✓',c:'wait'};o['rs:'+id]={t:'đã có điểm, nhập vào',c:'wait'};continue}
-      const al=p&&x.y===y?p.aims[id]:(k.aim&&c.byL[k.aim]?k.aim:''),r=al?c.byL[al]:null;
-      o['bd:'+id]={t:r?r[0]:'?',c:'aim '+(k.aim?'pin':'auto')+(r?' '+gdCls(r[0]):'')};o['rs:'+id]={t:r?`cần từ ${gdF(r[1],1)}`:'chưa có điểm',c:'need'}}}
+      const al=pl.aims[id],r=al?c.byL[al]:null;o['bd:'+id]={t:r?r[0]:'?',c:'aim '+(k.aim?'pin':'auto')+(r?' '+gdCls(r[0]):'')};o['rs:'+id]={t:'',c:''};o['ny:'+id]=need(pl,id);o['ng:'+id]=need(PG,id)}}
   return o}
 const gdEl=(k,tag='b',base='')=>{const x=gdO[k]||{};return `<${tag} data-o="${k}"${base?` data-b="${base}"`:''} class="${(base+' '+(x.c||'')).trim()}">${esc(x.t||'')}</${tag}>`};
 function gdSync(){if(page()!=='diem'||!S.grades)return;const c=gdC=gdCalc(),o=gdO=gdOut(c);
@@ -4128,7 +4141,7 @@ function gdCourseEd(k){const a=`data-g="cf" data-c="${k.id}"`;
    <div class="gd-eb"><button type="button" class="gd-tg" data-g="cOff" data-c="${k.id}" aria-pressed="${k.off}">Không tính vào GPA</button><button type="button" class="gd-del" data-g="cDel" data-c="${k.id}">Xoá môn này</button></div>`}
 function gdAimEd(k){const c=gdC;return `<div class="gd-aims"><small>Mức muốn đạt</small><button type="button" data-g="aimSet" data-c="${k.id}" data-v="" aria-pressed="${!k.aim}">Web gợi ý</button>${c.pick.map(r=>`<button type="button" data-g="aimSet" data-c="${k.id}" data-v="${r[0]}" aria-pressed="${k.aim===r[0]}" class="${gdCls(r[0])}">${r[0]} <i>từ ${gdF(r[1],1)}</i></button>`).join('')}</div>`}
 function gdRow(k){const op=gdOpenC===k.id;
-  return `<div class="gd-r${k.off?' off':''}${op?' open':''}" data-c="${k.id}">${gdBadge(k)}<button type="button" class="gd-nm" data-g="cOpen" data-c="${k.id}" aria-expanded="${op&&gdMode==='ed'}"><b>${esc(k.name)}</b><small>${gdSub(k)}</small></button><input class="gd-in gd-sc" inputmode="decimal" data-g="score" data-c="${k.id}" value="${k.score!=null?gdF(k.score,1):''}" placeholder="điểm" aria-label="Điểm ${esc(k.name)}, thang 10">${gdEl('rs:'+k.id,'span','gd-rs')}<div class="gd-ce"${op?'':' hidden'}>${op?(gdMode==='aim'?gdAimEd(k):gdCourseEd(k)):''}</div></div>`}
+  return `<div class="gd-r${k.off?' off':''}${op?' open':''}" data-c="${k.id}">${gdBadge(k)}<button type="button" class="gd-nm" data-g="cOpen" data-c="${k.id}" aria-expanded="${op&&gdMode==='ed'}"><b>${esc(k.name)}</b><small>${gdSub(k)}</small></button><input class="gd-in gd-sc" inputmode="decimal" data-g="score" data-c="${k.id}" value="${k.score!=null?gdF(k.score,1):''}" placeholder="điểm" aria-label="Điểm ${esc(k.name)}, thang 10"><div class="gd-inf">${gdEl('rs:'+k.id,'span','gd-rs')}${gdEl('ny:'+k.id,'span','gd-ny')}${gdEl('ng:'+k.id,'span','gd-ng')}</div><div class="gd-ce"${op?'':' hidden'}>${op?(gdMode==='aim'?gdAimEd(k):gdCourseEd(k)):''}</div></div>`}
 function gdScaleTbl(T){return T.map((r,i)=>`<span><b class="${gdCls(r[0])}">${r[0]}</b>${gdF(r[1],1)} – ${i?gdF(T[i-1][1]-.1,1):'10'}<i>${gdF(r[2],1)}</i></span>`).join('')}
 function vGrades(){S.grades=gdNorm(S.grades);const G=S.grades;
   if(!G)return `<section class="gd-sec full gd-empty">${bunnySVG('gd-bun')}<p>Chưa có bảng điểm. Tạo mới rồi thêm học kỳ và môn học, hoặc nhập từ file có sẵn.</p><button type="button" class="main" data-g="new">Tạo bảng điểm</button><label class="gd-imp">⬆ Nhập từ file<input type="file" accept=".json,application/json" data-g="imp"></label></section>`;
@@ -4139,13 +4152,14 @@ function vGrades(){S.grades=gdNorm(S.grades);const G=S.grades;
   const scope=`<div class="gd-scope">${c.years.map(y=>`<button type="button" data-g="scope" data-v="${y}" aria-pressed="${yr===y}">Năm ${y}</button>`).join('')}<button type="button" data-g="scope" data-v="all" aria-pressed="${yr==='all'}">Tất cả</button></div>`;
   const hero=`<section class="gd-sec full gd-hero">${scope}<div class="gd-top">${bunnySVG('gd-bun')}<div class="gd-num">${gdEl('ttl','small')}${gdEl('gpa','b')}${gdEl('rank','span','gd-rank')}</div><div class="gd-side">${gdEl('tcd','span')}<span>Tính cả mọi kỳ đã nhập: ${gdEl('cum','b')}</span></div></div></section>`;
   const goal=yr==='all'?'':`<section class="gd-sec full gd-goal"><h2>Mục tiêu GPA năm ${yr}</h2><div class="gd-gin"><label>từ<input class="gd-in" inputmode="decimal" data-g="glo" value="${g?gdG(g.lo):''}" placeholder="3,6" aria-label="Mục tiêu thấp nhất"></label><label>đến<input class="gd-in" inputmode="decimal" data-g="ghi" value="${g?gdG(g.hi):''}" placeholder="3,7" aria-label="Mục tiêu cao nhất"></label><div class="gd-seg"${g&&g.hi>g.lo?'':' hidden'}><button type="button" data-g="bound" data-v="lo" aria-pressed="${gdBound==='lo'}">Vừa đủ ${g?gdG(g.lo):''}</button><button type="button" data-g="bound" data-v="hi" aria-pressed="${gdBound==='hi'}">Chắc ăn ${g?gdG(g.hi):''}</button></div></div><div class="gd-lines">${gdEl('p1','p')}${gdEl('p2','p')}${gdEl('p3','p')}${gdEl('p4','p','warn')}</div></section>`;
+  const grad=`<section class="gd-sec full gd-goal"><h2>Tốt nghiệp xuất sắc</h2><div class="gd-lines">${gdEl('q1','p')}${gdEl('q2','p')}${gdEl('q3','p','warn')}</div></section>`;
   const semH=sems.map(x=>{const s=x.s;return `<section class="gd-sec full gd-sem" data-s="${s.id}"><div class="gd-sh"><div><h2>Học kỳ ${s.n}</h2><small>năm ${x.y} · kỳ ${s.n%2?1:2} · ${gdEl('ss:'+s.id,'i')}</small></div><span class="gd-sg"><small>GPA kỳ</small>${gdEl('sg:'+s.id)}</span></div>
-    ${s.courses.length?`<div class="gd-rows">${s.courses.map(gdRow).join('')}</div>`:''}${gdEl('su:'+s.id,'p','gd-hint')}<div class="gd-sf"><button type="button" class="mini ghost" data-g="cAdd" data-s="${s.id}">＋ Thêm môn</button></div>
-    <details class="gd-more"><summary>Sửa học kỳ này</summary><div class="gd-fields"><label>Học kỳ số<input class="gd-in" inputmode="numeric" data-g="sf" data-s="${s.id}" data-f="n" value="${s.n}"></label><label>Tổng tín chỉ của kỳ<input class="gd-in" inputmode="decimal" data-g="sf" data-s="${s.id}" data-f="tc" value="${s.tc?gdT(s.tc):''}" placeholder="cộng theo các môn"></label>${s.courses.length?'':`<label class="wide">GPA cả kỳ (hệ 4), nếu không muốn nhập từng môn<input class="gd-in" inputmode="decimal" data-g="sf" data-s="${s.id}" data-f="gpa" value="${s.gpa!=null?gdG(s.gpa):''}" placeholder="ví dụ 3,45"></label>`}</div><button type="button" class="gd-del" data-g="sDel" data-s="${s.id}">Xoá học kỳ này</button></details></section>`}).join('');
+    ${s.courses.length?`<div class="gd-rows"><div class="gd-hd" aria-hidden="true"><span></span><span>Môn học</span><span>Điểm</span><span>Hệ 4</span>${gdEl('hy:'+x.y,'span')}<span>Để tốt nghiệp xuất sắc</span></div>${s.courses.map(gdRow).join('')}</div>`:''}${gdEl('su:'+s.id,'p','gd-hint')}<div class="gd-sf"><button type="button" class="mini ghost" data-g="cAdd" data-s="${s.id}">＋ Thêm môn</button></div>
+    <details class="gd-more"><summary>Sửa học kỳ này</summary><div class="gd-fields"><label>Học kỳ số<input class="gd-in" inputmode="numeric" data-g="sf" data-s="${s.id}" data-f="n" value="${s.n}"></label><label>Tổng tín chỉ tính GPA của kỳ<input class="gd-in" inputmode="decimal" data-g="sf" data-s="${s.id}" data-f="tc" value="${s.tc?gdT(s.tc):''}" placeholder="cộng theo các môn"></label>${s.courses.length?'':`<label class="wide">GPA cả kỳ (hệ 4), nếu không muốn nhập từng môn<input class="gd-in" inputmode="decimal" data-g="sf" data-s="${s.id}" data-f="gpa" value="${s.gpa!=null?gdG(s.gpa):''}" placeholder="ví dụ 3,45"></label>`}</div><button type="button" class="gd-del" data-g="sDel" data-s="${s.id}">Xoá học kỳ này</button></details></section>`}).join('');
   const set=`<section class="gd-sec full gd-set"><div class="gd-sf"><button type="button" class="mini ghost" data-g="sAdd">＋ Thêm học kỳ</button></div>
     <details class="gd-more"><summary>Thang điểm chữ đang dùng</summary><label class="gd-fl">Kiểu thang điểm<select data-g="scale">${Object.keys(GDSC).map(k=>`<option value="${k}"${k===G.scale?' selected':''}>${GDSN[k]}</option>`).join('')}</select></label><div class="gd-tbl">${gdScaleTbl(c.T)}</div><p class="gd-hint">Cột giữa là điểm thang 10, cột phải là điểm hệ 4. GPA bằng tổng (điểm hệ 4 × tín chỉ) chia tổng tín chỉ. Xếp loại: từ 3,6 xuất sắc, từ 3,2 giỏi, từ 2,5 khá, từ 2,0 trung bình.</p></details>
     <details class="gd-more"><summary>Nhập thêm từ file, xoá bảng điểm</summary><label class="gd-imp">⬆ Nhập thêm từ file (giữ nguyên điểm đã nhập)<input type="file" accept=".json,application/json" data-g="imp"></label><button type="button" class="gd-del" data-g="wipe">Xoá cả bảng điểm</button></details></section>`;
-  return `${hero}${goal}<p class="gd-hint gd-tip full">Nhập điểm học phần (thang 10) vào ô bên phải mỗi môn, web tự xếp chữ và tính GPA. Môn chưa có điểm: bấm vòng chữ bên trái để chọn mức muốn đạt.</p>${semH}${set}`}
+  return `${hero}${goal}${grad}<p class="gd-hint gd-tip full">Nhập điểm học phần (thang 10) vào ô điểm của mỗi môn, web tự xếp chữ và tính GPA. Môn chưa có điểm có hai số "cần đạt": một để năm đó đạt mục tiêu, một để tốt nghiệp xuất sắc. Web giữ mức A cho môn nhiều tín chỉ trước; bấm vòng chữ bên trái để tự chọn mức, các môn khác tính lại.</p>${semH}${set}`}
 const gdMut=f=>{undoPre=JSON.stringify([S,C,M]);f();save()};
 const gdFind=id=>{for(const s of S.grades.sems){const k=s.courses.find(x=>x.id===id);if(k)return[k,s]}return[null,null]};
 function gdCloseEd(){document.querySelectorAll('#view .gd-r.open').forEach(el=>{el.classList.remove('open');const x=el.querySelector('.gd-ce');x.hidden=true;x.innerHTML='';el.querySelector('.gd-nm').setAttribute('aria-expanded','false')});gdOpenC=null;gdMode='';gdArm=''}
@@ -4154,13 +4168,14 @@ function gdOpenEd(k,mode){gdCloseEd();const el=document.querySelector(`#view .gd
 function gdMerge(a,b){const out=JSON.parse(JSON.stringify(a)),cp=x=>JSON.parse(JSON.stringify(x)),low=x=>String(x||'').trim().toLowerCase();let add=0;
   for(const sb of b.sems){let sa=out.sems.find(s=>s.n===sb.n);if(!sa){sa={id:sb.id,n:sb.n,tc:sb.tc,gpa:sb.gpa,courses:[]};out.sems.push(sa)}else if(!sa.tc&&sb.tc)sa.tc=sb.tc;
     for(const kb of sb.courses){let ka=null;for(const s of out.sems){ka=s.courses.find(k=>k.id===kb.id||(kb.code&&k.code===kb.code)||low(k.name)===low(kb.name));if(ka)break}
-      if(!ka){sa.courses.push(cp(kb));add++}else if(ka.score==null&&kb.score!=null){ka.score=kb.score;ka.pass=false}}}
+      if(!ka){sa.courses.push(cp(kb));add++}else if(ka.score==null&&kb.score!=null){ka.score=kb.score;ka.pass=false;add++}}}
+  if(GDSC[b.scale])out.scale=b.scale;
   for(const[y,g]of Object.entries(b.goals))if(!out.goals[y])out.goals[y]=cp(g);
   return[gdNorm(out),add]}
 async function gdImport(t){const f=t.files&&t.files[0];if(!f)return;let g=null;try{const d=JSON.parse(await f.text());g=gdNorm(d&&d.app==='tis-web-grades'?d.grades:d&&d.app==='tis-web'&&d.S?d.S.grades:null)}catch(e){}t.value='';
   if(!g){toast('File này không có bảng điểm');return}const had=!!S.grades;let add=0;
   if(had){const m=gdMerge(S.grades,g);g=m[0];add=m[1]}
-  gdMut(()=>{S.grades=g});gdY=null;gdOpenC=null;render();SFX.win();toast(had?(add?`Đã thêm ${add} môn từ file. Điểm đã nhập giữ nguyên ✦`:'File không có môn nào mới. Bảng điểm giữ nguyên.'):'Đã nhập bảng điểm ✦',1)}
+  gdMut(()=>{S.grades=g});gdY=null;gdOpenC=null;render();SFX.win();toast(had?(add?`Đã thêm ${add} môn hoặc điểm từ file. Điểm ti đã nhập giữ nguyên ✦`:'File không có gì mới. Bảng điểm giữ nguyên.'):'Đã nhập bảng điểm ✦',1)}
 $('view').addEventListener('click',e=>{if(page()!=='diem')return;const b=e.target.closest('[data-g]');if(!b||/^(INPUT|SELECT|TEXTAREA)$/.test(b.tagName))return;const d=b.dataset.g,ds=b.dataset;
   if(d==='new'){gdMut(()=>{S.grades=gdNorm({scale:'8',goals:{},sems:[{id:'s'+uid(),n:1,tc:0,courses:[]}]})});gdY=null;render();toast('Đã tạo bảng điểm. Thêm môn vào học kỳ 1 nha.',1);return}
   const G=S.grades;if(!G)return;const arm=(k,txt)=>{if(gdArm===k){gdArm='';return true}gdArm=k;if(txt)b.textContent=txt;return false};

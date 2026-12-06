@@ -33,9 +33,10 @@ Chuyển dữ liệu giữa hai bản: bấm **⇅ Sao lưu → Tải bản sao 
 Nhập điểm học phần (thang 10) cho từng môn, web tự xếp chữ (A, B+, B…), đổi sang hệ 4 và tính GPA theo học kỳ, theo năm, và cho mọi kỳ đã nhập.
 
 - Đặt **mục tiêu GPA cho một năm** (ví dụ 3,6 đến 3,7): web tính các môn còn lại cần trung bình bao nhiêu và gợi ý mỗi môn cần từ mấy điểm. Bấm vòng chữ bên trái môn để tự chọn mức muốn đạt.
+- Mỗi môn chưa có điểm hiện hai số **cần đạt**: một để năm đó đạt mục tiêu (mặc định 3,6 là xuất sắc), một để tốt nghiệp xuất sắc. Web giữ mức A cho môn nhiều tín chỉ trước.
 - Kỳ nào không muốn nhập từng môn thì điền **GPA cả kỳ** trong "Sửa học kỳ này".
 - **Thang điểm chữ** chọn được: có B+, C+ hoặc chỉ A, B, C, D, F.
-- **Nhập từ file** nhận file bảng điểm (`diem-*.json`) hoặc file sao lưu của web. Bảng điểm nằm chung trong file sao lưu.
+- **Nhập từ file** nhận file bảng điểm (`diem-*.json`) hoặc file sao lưu của web. Đã có bảng điểm thì chỉ thêm môn và điểm còn thiếu, không ghi đè điểm đã nhập. Bảng điểm nằm chung trong file sao lưu.
 
 ## Folder Cá: kế hoạch trả nợ
 
