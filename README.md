@@ -33,6 +33,7 @@ Chuyển dữ liệu giữa hai bản: bấm **⇅ Sao lưu → Tải bản sao 
 Nhập điểm học phần (thang 10) cho từng môn, web tự xếp chữ (A, B+, B…), đổi sang hệ 4 và tính GPA theo học kỳ, theo năm, và cho mọi kỳ đã nhập.
 
 - Đặt **mục tiêu GPA cho một năm** (ví dụ 3,6 đến 3,7): web tính các môn còn lại cần trung bình bao nhiêu và gợi ý mỗi môn cần từ mấy điểm. Bấm vòng chữ bên trái môn để tự chọn mức muốn đạt.
+- Cột **Điểm chữ** ghi điểm vừa nhập đạt A, B hay C; số cần đạt cũng kèm chữ trong ngoặc, ví dụ `≥ 8,5 (A)`.
 - Mỗi môn chưa có điểm hiện hai số **cần đạt**: một để năm đó đạt mục tiêu (mặc định 3,6 là xuất sắc), một để tốt nghiệp xuất sắc. Web giữ mức A cho môn nhiều tín chỉ trước.
 - Kỳ nào không muốn nhập từng môn thì điền **GPA cả kỳ** trong "Sửa học kỳ này".
 - **Thang điểm chữ** chọn được: có B+, C+ hoặc chỉ A, B, C, D, F.
