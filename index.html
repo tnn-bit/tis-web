@@ -1984,7 +1984,7 @@ body:not([data-page="hom-nay"]) #view.enter{animation:macin .45s cubic-bezier(.2
 .bk-imp{position:relative;display:block;text-align:center;padding:12px;border-radius:999px;border:1px dashed #ffffff55;font:800 14px var(--body);color:var(--pk);cursor:pointer}
 .bk-imp input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .bk-conf{padding:12px;border-radius:16px;background:#ff6b8f1f;border:1px solid #ff6b8f55}.bk-conf[hidden]{display:none}
-.bk-conf p{color:var(--txt)!important}.bk-conf div{display:flex;gap:8px;margin-top:10px}.bk-conf .neg{color:#ff9ab6!important}
+.bk-conf p{color:var(--txt)!important}.bk-conf div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.bk-conf .neg{color:#ff9ab6!important}
 .bkw small{font-weight:700;font-size:12px;color:var(--txt3);line-height:1.5}
 #fDelAll{display:block;width:100%;margin-top:12px;background:transparent!important;border:1px dashed #ff9ab666!important;color:#ff9ab6!important;box-shadow:none!important;font-size:12.5px;min-height:36px}#fDelAll[hidden]{display:none}
 /* điểm trên trường */
@@ -3599,10 +3599,10 @@ function bkRoot(){let r=$('bkx');if(!r){r=document.createElement('div');r.id='bk
 function bkOpen(){const r=bkRoot();gcSt=null;
   bkData=null;r.hidden=false;document.body.classList.add('cm-lock');
   r.innerHTML=`<div class="bkw" role="dialog" aria-modal="true" aria-label="Sao lưu dữ liệu"><button class="cmo-x" data-b="close" aria-label="Đóng">✕</button><h2>Sao lưu dữ liệu</h2>
-   <p>Tải toàn bộ lịch, IELTS, sổ tiền và nhật ký về một file. Dùng file này để chuyển dữ liệu giữa bản trong Claude và bản web riêng, hoặc để phòng khi mất dữ liệu.</p>
+   <p>Tải toàn bộ lịch, IELTS, sổ tiền và nhật ký về một file. Dùng file này để chuyển dữ liệu giữa bản trong Claude và bản web riêng, hoặc để phòng khi mất dữ liệu. Khi nhập lại, ti có thể chọn chỉ lấy sổ tiền.</p>
    <button class="main" data-b="exp">⬇ Tải bản sao lưu</button>
-   <label class="bk-imp">⬆ Khôi phục từ file sao lưu<input type="file" accept=".json,application/json" data-b="imp"></label>
-   <div class="bk-conf" id="bkConf" hidden><p id="bkInfo"></p><div><button class="mini" data-b="no">Huỷ</button><button class="mini ghost neg" data-b="yes">Ghi đè và khôi phục</button></div></div>
+   <label class="bk-imp">⬆ Nhập file sao lưu hoặc file sổ tiền<input type="file" accept=".json,application/json" data-b="imp"></label>
+   <div class="bk-conf" id="bkConf" hidden><p id="bkInfo"></p><div id="bkBtns"></div></div>
    <button type="button" class="bk-gc" data-b="gc">⬆ Nhập lịch từ Google Calendar</button>
    <small>${window.claude?'Ti đang ở bản trong Claude: dữ liệu đồng bộ theo tài khoản, cô IELTS và trợ lý ghi vào được.':'Ti đang ở bản web riêng: dữ liệu chỉ nằm trong trình duyệt này, nên thỉnh thoảng tải bản sao lưu nha.'} Ảnh và file trong thư mục không nằm trong bản sao lưu.</small></div>`}
 function bkClose(){const r=$('bkx');if(r){r.hidden=true;r.innerHTML=''}document.body.classList.remove('cm-lock');bkData=null;gcSt=null}
@@ -3610,13 +3610,21 @@ async function bkExport(){const data=JSON.stringify({app:'tis-web',v:1,at:new Da
   if(window.claude){if(!CAP.dl){toast('Chưa tải được file ở đây, đợi vài giây rồi thử lại nha');return}try{await CAP.dl.save({filename:name,data});toast('Đã tải bản sao lưu ✦')}catch(e){if(!e||e.code!=='declined')toast('Chưa tải được file ở đây')}return}
   const u=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);toast('Đã tải bản sao lưu ✦')}
 async function bkChange(e){const t=e.target;if(t.dataset.b==='gcf'){const fl=[...(t.files||[])];t.value='';if(fl.length)gcFiles(fl);return}if(t.dataset.b!=='imp'||!t.files||!t.files[0])return;
-  try{const d=JSON.parse(await t.files[0].text());if(!d||d.app!=='tis-web'||!d.S||typeof d.S!=='object')throw 0;bkData=d;
-    $('bkInfo').textContent=`File sao lưu ngày ${String(d.at||'').slice(0,10)||'không rõ'}: ${(d.S.events||[]).length} buổi trong lịch, ${((d.C||{}).hw||[]).length} bài IELTS, ${((d.M||{}).items||[]).length} khoản tiền. Khôi phục sẽ ghi đè toàn bộ dữ liệu đang có ở đây.`;$('bkConf').hidden=false}
-  catch(x){toast('File này không phải bản sao lưu của web')}t.value=''}
+  try{const d=JSON.parse(await t.files[0].text()),all=d&&d.app==='tis-web'&&d.S&&typeof d.S==='object',mon=d&&d.app==='tis-web-money'&&d.M&&typeof d.M==='object';if(!all&&!mon)throw 0;bkData=d;bkAsk(all?'all':'money')}
+  catch(x){toast('File này không phải bản sao lưu hay sổ tiền của web')}t.value=''}
+function bkAsk(m){const d=bkData,info=$('bkInfo'),bt=$('bkBtns');if(!d||!info||!bt)return;const day=String(d.at||'').slice(0,10)||'không rõ',no='<button class="mini" data-b="no">Huỷ</button>';
+  if(m==='all'){info.textContent=`File sao lưu ngày ${day}: ${(d.S.events||[]).length} buổi trong lịch, ${((d.C||{}).hw||[]).length} bài IELTS, ${((d.M||{}).items||[]).length} khoản tiền. Khôi phục sẽ ghi đè toàn bộ dữ liệu đang có ở đây. Muốn giữ lịch, IELTS, điểm ở đây thì chọn chỉ lấy sổ tiền.`;
+    bt.innerHTML=no+(d.M&&typeof d.M==='object'?'<button class="mini" data-b="monly">Chỉ lấy sổ tiền</button>':'')+'<button class="mini ghost neg" data-b="yes">Ghi đè và khôi phục</button>'}
+  else{const F=mnorm(d.M),ids=new Set(F.items.map(x=>x.id)),k=M.items.filter(x=>!ids.has(x.id)).length;
+    info.textContent=`Sổ tiền trong file ngày ${day}: ${F.items.length} khoản thu chi. Chỉ sổ tiền ở đây được cập nhật, còn lịch, IELTS, điểm${M.plan?' và folder Nuôi Cá':''} giữ nguyên.`+(k?` Ở đây đang có ${k} khoản mà file không có: gộp thì giữ lại, thay thì bỏ.`:'');
+    bt.innerHTML=no+(k?`<button class="mini" data-b="mmerge">Gộp, giữ ${k} khoản ở đây</button><button class="mini ghost neg" data-b="mrep">Thay hẳn bằng file</button>`:'<button class="mini" data-b="mrep">Cập nhật sổ tiền</button>')}
+  $('bkConf').hidden=false}
+function bkMoney(keep){const d=bkData;if(!d||!d.M||typeof d.M!=='object')return;const F=mnorm(d.M),ids=new Set(F.items.map(x=>x.id)),mine=keep?M.items.filter(x=>!ids.has(x.id)):[];
+  undoPre=JSON.stringify([S,C,M]);if(M.plan)F.plan=M.plan;if(!d.M.settings)F.settings=M.settings;F.items=F.items.concat(mine);M=F;msave();bkClose();render();SFX.win();toast(`Đã cập nhật sổ tiền: ${F.items.length} khoản ✦`,1)}
 async function bkClick(e){const b=e.target.closest('[data-b]');if(!b){if(e.target.id==='bkx')bkClose();return}const a=b.dataset.b;
   if(a==='close'){bkClose();return}if(a==='exp'){bkExport();return}if(a==='gc'||a==='gcback'){gcOpen();return}if(a==='gcgo'){gcApply();return}
   if(a==='gcm'&&gcSt){gcSt.sel[b.dataset.k]=!gcSt.sel[b.dataset.k];gcPaint(false);return}if(a==='gcc'&&gcSt){const c=gcSt.cals[+b.dataset.i];if(c){c.on=!c.on;b.setAttribute('aria-pressed',c.on);gcCalc();gcPaint(true)}return}
-  if(a==='no'){bkData=null;$('bkConf').hidden=true;return}
+  if(a==='no'){bkData=null;$('bkConf').hidden=true;return}if(a==='monly'){bkAsk('money');return}if(a==='mrep'||a==='mmerge'){bkMoney(a==='mmerge');return}
   if(a==='yes'&&bkData){const d=bkData;S=merge(d.S);S.timer=null;C=cnorm(d.C);M=mnorm(d.M);IF=ifnorm(d.IF);cleanAssets();prevSnap=null;undoPre=null;save();csave();msave();await ifSave();bkClose();render();SFX.win();toast('Đã khôi phục dữ liệu ✦')}}
 /* ---------- nhập lịch từ Google Calendar (.ics / .zip) ---------- */
 let gcSt=null;

@@ -26,7 +26,7 @@ Mở địa chỉ đó bằng Chrome, bấm biểu tượng cài đặt ở cu�
 - **Bản web riêng (repo này):** mọi dữ liệu nằm trong trình duyệt đang dùng (localStorage, ảnh và file trong IndexedDB). Không có gì được gửi lên máy chủ. Đổi máy hoặc xoá dữ liệu trình duyệt là mất, nên thỉnh thoảng bấm **⇅ Sao lưu** ở góc trên để tải file dự phòng.
 - **Bản trong Claude:** dữ liệu đồng bộ theo tài khoản Claude. Chỉ bản này mới nhận được bài từ cô IELTS và trợ lý lịch.
 
-Chuyển dữ liệu giữa hai bản: bấm **⇅ Sao lưu → Tải bản sao lưu** ở bản này, rồi **Khôi phục từ file sao lưu** ở bản kia. Ảnh và file trong thư mục không đi theo bản sao lưu.
+Chuyển dữ liệu giữa hai bản: bấm **⇅ Sao lưu → Tải bản sao lưu** ở bản này, rồi **Nhập file sao lưu hoặc file sổ tiền** ở bản kia. Khi nhập có thể chọn **Chỉ lấy sổ tiền**: chỉ thu chi và cài đặt sổ tiền được cập nhật, còn lịch, IELTS, điểm và folder Nuôi Cá giữ nguyên. Nếu bản đang mở có khoản mà file không có thì web hỏi gộp hay thay. Ảnh và file trong thư mục không đi theo bản sao lưu.
 
 ## Tab Điểm: điểm trên trường và GPA
 
@@ -59,4 +59,4 @@ Web chỉ thêm buổi mới, bỏ qua buổi trùng với buổi đã có, và 
 
 ## Riêng tư
 
-Code trong repo không chứa dữ liệu cá nhân. Đừng đưa file sao lưu (`tis-web-sao-luu-*.json`) file kế hoạch (`ke-hoach-*.json`), file bảng điểm (`diem-*.json`) hay file lịch (`.ics`, `.zip`) vào repo: file `.gitignore` đã chặn sẵn.
+Code trong repo không chứa dữ liệu cá nhân. Đừng đưa file sao lưu (`tis-web-sao-luu-*.json`) file kế hoạch (`ke-hoach-*.json`), file bảng điểm (`diem-*.json`), file sổ tiền (`so-tien-*.json`) hay file lịch (`.ics`, `.zip`) vào repo: file `.gitignore` đã chặn sẵn.
