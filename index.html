@@ -3278,7 +3278,7 @@ function ifClose(){ifOpen=false;ifSel=null;const r=$('ifx');if(r){r.hidden=true;
 function ifPaint(){const r=$('ifx');if(!r||!ifOpen)return;const L=IF.items.filter(f=>ifCat==='all'||f.cat===ifCat).sort((a,b)=>(b.at+b.id).localeCompare(a.at+a.id)),sel=IF.items.find(f=>f.id===ifSel);
   const cnt=c=>IF.items.filter(f=>c==='all'||f.cat===c).length,canUp=!!CAP.assets;
   const an=ifAnim;ifAnim=false;r.innerHTML=`<div class="ifw${an?' op':''}" role="dialog" aria-modal="true" aria-label="Thư mục IELTS của ti">
-   <div class="ifw-bar"><button class="tl r" data-i="close" aria-label="Đóng thư mục"></button><span class="tl y"></span><span class="tl g"></span><b>${FOLDER('fb')} IELTS của ti</b>${canUp?`<label class="ifw-up">＋ Thêm file<input type="file" multiple data-i="up" accept="image/*,application/pdf,.pdf,.txt,.md,.csv,.json,video/*"></label>`:''}</div>
+   <div class="ifw-bar"><button class="tl r" data-i="close" aria-label="Đóng thư mục"></button><span class="tl y"></span><span class="tl g"></span><b>${FOLDER('fb')} IELTS của ti</b>${canUp?`<label class="ifw-up">＋ Thêm file<input type="file" title="Bấm để chọn file trong máy" multiple data-i="up" accept="image/*,application/pdf,.pdf,.txt,.md,.csv,.json,video/*"></label>`:''}</div>
    <div class="ifw-body"><aside class="ifw-side">${[['all','Tất cả','✦'],...IFC].map(([v,t,e])=>`<button class="${ifCat===v?'on':''}" data-i="cat" data-v="${v}"><span>${e}</span>${t}<em>${cnt(v)}</em></button>`).join('')}</aside>
     <main class="ifw-main">${sel?ifPreview(sel):L.length?`<div class="ifw-grid">${L.map(f=>`<button class="if-f" data-i="sel" data-v="${esc(f.id)}"><span class="if-ic">${ifIcon(f)}</span><b>${esc(f.name)}</b><small>${f.at?dm(parse(f.at))+' · ':''}${ifKB(f.size)}</small></button>`).join('')}</div>`
       :`<div class="ifw-empty">${FOLDER('fe')}<p>${canUp?'Thư mục còn trống. Bấm <b>＋ Thêm file</b> để cất tài liệu, bảng điểm, lộ trình học vào đây nha.':'Mở web trong Claude để thêm file vào thư mục nha.'}</p><small>Nhận ảnh, PDF, file chữ (.txt .md .csv) và video. File Word hay Excel thì lưu thành PDF trước.</small></div>`}</main></div>
@@ -3435,7 +3435,7 @@ function dpPaint(an){if(!dpOn)return;const r=dpRoot(),P=M.plan;if(P){dpC=dpCalc(
 const dpBodyHTML=()=>({tq:dpTQ,thang:dpMonths,khoan:dpLines,day:dpTeach,viec:dpTodo}[dpTab]||dpTQ)();
 function dpBody(keep){const b=$('dpBody');if(!b||!M.plan)return dpPaint();const st=b.scrollTop;dpC=dpCalc();dpO=dpOut(dpC);b.innerHTML=dpBodyHTML();b.scrollTop=keep?st:0;
   document.querySelectorAll('#dpx .dp-nav button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===dpTab))}
-function dpEmpty(){return `<div class="dp-empty">${dogSVG('dp-dog')}<p>Cá giữ kế hoạch trả nợ ở đây. Tạo mới rồi sửa từng khoản, hoặc nhập từ file kế hoạch có sẵn.</p><button type="button" class="main" data-d="new">Tạo kế hoạch mới</button><label class="bk-imp">⬆ Nhập từ file<input type="file" accept=".json,application/json" data-d="imp"></label></div>`}
+function dpEmpty(){return `<div class="dp-empty">${dogSVG('dp-dog')}<p>Cá giữ kế hoạch trả nợ ở đây. Tạo mới rồi sửa từng khoản, hoặc nhập từ file kế hoạch có sẵn.</p><button type="button" class="main" data-d="new">Tạo kế hoạch mới</button><label class="bk-imp">⬆ Nhập từ file<input type="file" title="Bấm để chọn file trong máy" data-d="imp"></label></div>`}
 function dpChart(c){const n=c.rows.length,W=Math.max(320,n*20+16),H=160,pt=18,pb=24,bs=c.rows.map(r=>r.bal),lo=Math.min(0,...bs),hi=Math.max(0,...bs),sp=(hi-lo)||1,y=v=>pt+(hi-v)/sp*(H-pt-pb),bw=(W-16)/n,z=y(0);
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tiền trong tay qua từng tháng"><line x1="4" x2="${W-4}" y1="${z.toFixed(1)}" y2="${z.toFixed(1)}" stroke="#ffffff66" stroke-width="1" stroke-dasharray="3 4"/>`+
    c.rows.map((r,i)=>{const x=8+i*bw,neg=r.bal<0,h=Math.max(2.5,Math.abs(y(r.bal)-z)),top=neg?z:z-h;
@@ -3448,7 +3448,7 @@ function dpTQ(){const c=dpC,P=c.P,cur=c.byM[c.cur]||null,cm=+c.cur.slice(5),fx=P
    ${cur?`<div class="dp-sec"><h3>Hạn trả tháng ${cm}</h3>${due.length?`<div class="dp-due">${due.map(l=>`<div class="dp-dr"><button type="button" class="dp-ck" data-d="paid" data-m="${c.cur}" data-l="${l.id}" aria-pressed="${!!cur.pd[l.id]}" aria-label="Đã trả ${esc(l.name)}"></button><span class="dp-dd">${l.day?l.day+'/'+cm:'—'}</span><b>${esc(l.name)}</b><em>${dpS(cur.v[l.id])}đ</em></div>`).join('')}</div><p class="dp-hint">Trả xong khoản nào thì bấm vòng tròn. Khoản đã ghi "Trả nợ" trong sổ tiền thì web tự tick.</p>`:'<p class="dp-hint">Tháng này không có khoản nợ nào tới hạn.</p>'}</div>`:''}
    <div class="dp-sec"><label class="dp-fl">Tiền đang có trước tháng ${dpLbl(P.from)}<input class="dp-in" inputmode="text" data-d="cash0" value="${dpS(P.cash0)}"></label></div>
    <details class="dp-more"><summary>Đổi khoảng thời gian, nhập file, xoá</summary><div class="dp-fields"><label>Từ tháng<input type="month" data-d="from" value="${P.from}"></label><label>Đến tháng<input type="month" data-d="to" value="${P.to}"></label></div>
-    <label class="bk-imp">⬆ Nhập kế hoạch từ file (ghi đè)<input type="file" accept=".json,application/json" data-d="imp"></label><button type="button" class="dp-del" data-d="wipe">Xoá cả kế hoạch</button></details>`}
+    <label class="bk-imp">⬆ Nhập kế hoạch từ file (ghi đè)<input type="file" title="Bấm để chọn file trong máy" data-d="imp"></label><button type="button" class="dp-del" data-d="wipe">Xoá cả kế hoạch</button></details>`}
 function dpMonths(){const c=dpC,P=c.P;
   return `<p class="dp-hint">Bấm vào một tháng để sửa từng khoản. Dư tháng và tiền còn web tự tính lại.</p><div class="dp-ms">${c.rows.map(r=>{const y=r.ym,op=dpM===y;
     return `<div class="dp-m${y===c.cur?' cur':y<c.cur?' past':''}${op?' open':''}" data-m="${y}"><button type="button" class="dp-mh" data-d="mOpen" data-m="${y}" aria-expanded="${op}"><span class="dp-mn"><b>${+y.slice(5)}</b><small>${y.slice(0,4)}</small></span><span class="dp-mt"><em data-nt="${y}">${esc(P.mnote[y]||'')}</em>${dpEl('pc:'+y,'i')}</span><span class="dp-mv"><small>dư tháng</small>${dpEl('net:'+y)}</span><span class="dp-mv"><small>tiền còn</small>${dpEl('bal:'+y)}</span></button><div class="dp-me"${op?'':' hidden'}>${op?dpMonthEd(y):''}</div></div>`}).join('')}</div>
@@ -3595,13 +3595,13 @@ function pwaSetup(){try{const add=(rel,href)=>{const l=document.createElement('l
 let bkData=null;
 function cleanAssets(){const ok=id=>window.claude?!/^L-/.test(id):!!LBLOB[id];M.items.forEach(i=>{if(i.img&&!ok(i.img))i.img=''});IF.items=IF.items.filter(f=>ok(f.asset))}
 function bkRoot(){let r=$('bkx');if(!r){r=document.createElement('div');r.id='bkx';document.body.append(r);r.addEventListener('click',bkClick);r.addEventListener('change',bkChange);
-    r.addEventListener('dragover',e=>{if(r.querySelector('[data-b="gcf"]'))e.preventDefault()});r.addEventListener('drop',e=>{if(!r.querySelector('[data-b="gcf"]'))return;e.preventDefault();const fl=[...((e.dataTransfer||{}).files||[])];if(fl.length)gcFiles(fl)})}return r}
+    r.addEventListener('dragover',e=>{if(r.querySelector('[data-b="gcf"],[data-b="imp"]'))e.preventDefault()});r.addEventListener('drop',e=>{const g=r.querySelector('[data-b="gcf"]'),im=r.querySelector('[data-b="imp"]');if(!g&&!im)return;e.preventDefault();const fl=[...((e.dataTransfer||{}).files||[])];if(!fl.length)return;if(g)gcFiles(fl);else bkLoad(fl[0])})}return r}
 function bkOpen(){const r=bkRoot();gcSt=null;
   bkData=null;r.hidden=false;document.body.classList.add('cm-lock');
   r.innerHTML=`<div class="bkw" role="dialog" aria-modal="true" aria-label="Sao lưu dữ liệu"><button class="cmo-x" data-b="close" aria-label="Đóng">✕</button><h2>Sao lưu dữ liệu</h2>
-   <p>Tải toàn bộ lịch, IELTS, sổ tiền và nhật ký về một file. Dùng file này để chuyển dữ liệu giữa bản trong Claude và bản web riêng, hoặc để phòng khi mất dữ liệu. Khi nhập lại, ti có thể chọn chỉ lấy sổ tiền.</p>
+   <p>Tải toàn bộ lịch, IELTS, sổ tiền và nhật ký về một file. Dùng file này để chuyển dữ liệu giữa bản trong Claude và bản web riêng, hoặc để phòng khi mất dữ liệu. Khi nhập lại, ti có thể chọn chỉ lấy sổ tiền. Trên máy tính, kéo file thả vào khung này cũng được.</p>
    <button class="main" data-b="exp">⬇ Tải bản sao lưu</button>
-   <label class="bk-imp">⬆ Nhập file sao lưu hoặc file sổ tiền<input type="file" accept=".json,application/json" data-b="imp"></label>
+   <label class="bk-imp">⬆ Nhập file sao lưu hoặc file sổ tiền<input type="file" title="Bấm để chọn file trong máy" data-b="imp"></label>
    <div class="bk-conf" id="bkConf" hidden><p id="bkInfo"></p><div id="bkBtns"></div></div>
    <button type="button" class="bk-gc" data-b="gc">⬆ Nhập lịch từ Google Calendar</button>
    <small>${window.claude?'Ti đang ở bản trong Claude: dữ liệu đồng bộ theo tài khoản, cô IELTS và trợ lý ghi vào được.':'Ti đang ở bản web riêng: dữ liệu chỉ nằm trong trình duyệt này, nên thỉnh thoảng tải bản sao lưu nha.'} Ảnh và file trong thư mục không nằm trong bản sao lưu.</small></div>`}
@@ -3609,9 +3609,9 @@ function bkClose(){const r=$('bkx');if(r){r.hidden=true;r.innerHTML=''}document.
 async function bkExport(){const data=JSON.stringify({app:'tis-web',v:1,at:new Date().toISOString(),S:{...S,timer:null},C,M,IF}),name=`tis-web-sao-luu-${todayK()}.json`;
   if(window.claude){if(!CAP.dl){toast('Chưa tải được file ở đây, đợi vài giây rồi thử lại nha');return}try{await CAP.dl.save({filename:name,data});toast('Đã tải bản sao lưu ✦')}catch(e){if(!e||e.code!=='declined')toast('Chưa tải được file ở đây')}return}
   const u=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);toast('Đã tải bản sao lưu ✦')}
-async function bkChange(e){const t=e.target;if(t.dataset.b==='gcf'){const fl=[...(t.files||[])];t.value='';if(fl.length)gcFiles(fl);return}if(t.dataset.b!=='imp'||!t.files||!t.files[0])return;
-  try{const d=JSON.parse(await t.files[0].text()),all=d&&d.app==='tis-web'&&d.S&&typeof d.S==='object',mon=d&&d.app==='tis-web-money'&&d.M&&typeof d.M==='object';if(!all&&!mon)throw 0;bkData=d;bkAsk(all?'all':'money')}
-  catch(x){toast('File này không phải bản sao lưu hay sổ tiền của web')}t.value=''}
+async function bkChange(e){const t=e.target;if(t.dataset.b==='gcf'){const fl=[...(t.files||[])];t.value='';if(fl.length)gcFiles(fl);return}if(t.dataset.b!=='imp'||!t.files||!t.files[0])return;await bkLoad(t.files[0]);t.value=''}
+async function bkLoad(f){try{const d=JSON.parse(await f.text()),all=d&&d.app==='tis-web'&&d.S&&typeof d.S==='object',mon=d&&d.app==='tis-web-money'&&d.M&&typeof d.M==='object';if(!all&&!mon)throw 0;bkData=d;bkAsk(all?'all':'money');const c=$('bkConf');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest'})}
+  catch(x){bkData=null;const c=$('bkConf');if(c)c.hidden=true;toast('File này không phải bản sao lưu hay sổ tiền của web')}}
 function bkAsk(m){const d=bkData,info=$('bkInfo'),bt=$('bkBtns');if(!d||!info||!bt)return;const day=String(d.at||'').slice(0,10)||'không rõ',no='<button class="mini" data-b="no">Huỷ</button>';
   if(m==='all'){info.textContent=`File sao lưu ngày ${day}: ${(d.S.events||[]).length} buổi trong lịch, ${((d.C||{}).hw||[]).length} bài IELTS, ${((d.M||{}).items||[]).length} khoản tiền. Khôi phục sẽ ghi đè toàn bộ dữ liệu đang có ở đây. Muốn giữ lịch, IELTS, điểm ở đây thì chọn chỉ lấy sổ tiền.`;
     bt.innerHTML=no+(d.M&&typeof d.M==='object'?'<button class="mini" data-b="monly">Chỉ lấy sổ tiền</button>':'')+'<button class="mini ghost neg" data-b="yes">Ghi đè và khôi phục</button>'}
@@ -3725,7 +3725,7 @@ function gcType(t){const k=gcKey(t),hit=gcSt&&gcSt.known[k];if(hit)return hit;
 function gcOpen(){const r=bkRoot();bkData=null;gcSt=null;r.hidden=false;document.body.classList.add('cm-lock');
   r.innerHTML=`<div class="bkw gcw" role="dialog" aria-modal="true" aria-label="Nhập lịch từ Google Calendar"><button class="cmo-x" data-b="close" aria-label="Đóng">✕</button><h2>Nhập lịch từ Google Calendar</h2>
    <ol class="gc-how"><li>Trên máy tính, mở <b>calendar.google.com</b></li><li>Bấm ⚙ rồi <b>Cài đặt → Nhập và xuất → Xuất</b></li><li>Chọn file vừa tải về (.zip hoặc .ics)</li></ol>
-   <label class="bk-imp">⬆ Chọn file lịch<input type="file" accept=".ics,.zip,text/calendar,application/zip" multiple data-b="gcf"></label>
+   <label class="bk-imp">⬆ Chọn file lịch<input type="file" title="Bấm để chọn file trong máy" accept=".ics,.zip,text/calendar,application/zip" multiple data-b="gcf"></label>
    <small>Web chỉ thêm buổi mới. Tick, nhật ký và các buổi ti tự thêm vẫn giữ nguyên.</small></div>`}
 async function gcFiles(fl){const texts=[];let nozip=false;
   for(const f of fl){try{const hd=new Uint8Array(await f.slice(0,4).arrayBuffer());if(hd[0]===0x50&&hd[1]===0x4b)texts.push(...await gcUnzip(f));else texts.push(await f.text())}catch(e){if(e==='nozip')nozip=true}}
@@ -3915,8 +3915,8 @@ function cmAddOpen(d){
   cmO={k:'add',d:d||todayK(),t:'chi',c:'Ăn uống',acc:'wallet',expr:'',blob:null,prev:null,note:'',busy:false};
   cmShow(`<button class="cma-cancel" data-x="close">Huỷ</button>
     <div class="cma-cam"><div class="cma-frame"><span class="cma-sp s1">✦</span><span class="cma-sp s2">✦</span>${typeof sheepSVG==='function'?sheepSVG('happy','cma-sheep'):''}<p>Chụp hoá đơn, món đồ, ly trà sữa…<br><small>ảnh sẽ nằm trên lịch như một kỷ niệm nhỏ</small></p></div></div>
-    <label class="cma-shut" aria-label="Chụp ảnh"><input type="file" accept="image/*" capture="environment" data-x="file"><span></span></label>
-    <label class="cma-lib">🖼 Chọn từ thư viện<input type="file" accept="image/*" data-x="file"></label>
+    <label class="cma-shut" aria-label="Chụp ảnh"><input type="file" title="Bấm để chọn ảnh" accept="image/*" capture="environment" data-x="file"><span></span></label>
+    <label class="cma-lib">🖼 Chọn từ thư viện<input type="file" title="Bấm để chọn ảnh" accept="image/*" data-x="file"></label>
     <button class="cma-skip" data-x="skip">Bỏ qua ảnh</button>`,'cmo-cam');SFX.pop();
 }
 function cmCats(t){return t==='no'?[...M.settings.loans.map(l=>l.name),'Khác']:MCAT[t]}
@@ -4153,7 +4153,7 @@ function gdRow(k){const op=gdOpenC===k.id;
   return `<div class="gd-r${k.off?' off':''}${op?' open':''}" data-c="${k.id}">${gdBadge(k)}<button type="button" class="gd-nm" data-g="cOpen" data-c="${k.id}" aria-expanded="${op&&gdMode==='ed'}"><b>${esc(k.name)}</b><small>${gdSub(k)}</small></button><input class="gd-in gd-sc" inputmode="decimal" data-g="score" data-c="${k.id}" value="${k.score!=null?gdF(k.score,1):''}" placeholder="điểm" aria-label="Điểm ${esc(k.name)}, thang 10"><div class="gd-inf">${gdEl('lt:'+k.id,'span','gd-lt')}${gdEl('rs:'+k.id,'span','gd-rs')}${gdEl('ny:'+k.id,'span','gd-ny')}${gdEl('ng:'+k.id,'span','gd-ng')}</div><div class="gd-ce"${op?'':' hidden'}>${op?(gdMode==='aim'?gdAimEd(k):gdCourseEd(k)):''}</div></div>`}
 function gdScaleTbl(T){return T.map((r,i)=>`<span><b class="${gdCls(r[0])}">${r[0]}</b>${gdF(r[1],1)} – ${i?gdF(T[i-1][1]-.1,1):'10'}<i>${gdF(r[2],1)}</i></span>`).join('')}
 function vGrades(){S.grades=gdNorm(S.grades);const G=S.grades;
-  if(!G)return `<section class="gd-sec full gd-empty">${bunnySVG('gd-bun')}<p>Chưa có bảng điểm. Tạo mới rồi thêm học kỳ và môn học, hoặc nhập từ file có sẵn.</p><button type="button" class="main" data-g="new">Tạo bảng điểm</button><label class="gd-imp">⬆ Nhập từ file<input type="file" accept=".json,application/json" data-g="imp"></label></section>`;
+  if(!G)return `<section class="gd-sec full gd-empty">${bunnySVG('gd-bun')}<p>Chưa có bảng điểm. Tạo mới rồi thêm học kỳ và môn học, hoặc nhập từ file có sẵn.</p><button type="button" class="main" data-g="new">Tạo bảng điểm</button><label class="gd-imp">⬆ Nhập từ file<input type="file" title="Bấm để chọn file trong máy" data-g="imp"></label></section>`;
   const c=gdC=gdCalc();
   if(gdY!=='all'&&!c.Y[gdY]){const gy=Object.keys(G.goals).map(Number).filter(y=>c.Y[y]);gdY=gy.length?Math.max(...gy):c.years.filter(y=>c.Y[y].sems.some(x=>x.s.courses.length)).pop()||c.years[c.years.length-1]||'all'}
   gdO=gdOut(c);const yr=gdY,sems=c.sems.filter(x=>yr==='all'||x.y===yr),g=yr==='all'?null:G.goals[yr];
@@ -4167,7 +4167,7 @@ function vGrades(){S.grades=gdNorm(S.grades);const G=S.grades;
     <details class="gd-more"><summary>Sửa học kỳ này</summary><div class="gd-fields"><label>Học kỳ số<input class="gd-in" inputmode="numeric" data-g="sf" data-s="${s.id}" data-f="n" value="${s.n}"></label><label>Tổng tín chỉ tính GPA của kỳ<input class="gd-in" inputmode="decimal" data-g="sf" data-s="${s.id}" data-f="tc" value="${s.tc?gdT(s.tc):''}" placeholder="cộng theo các môn"></label>${s.courses.length?'':`<label class="wide">GPA cả kỳ (hệ 4), nếu không muốn nhập từng môn<input class="gd-in" inputmode="decimal" data-g="sf" data-s="${s.id}" data-f="gpa" value="${s.gpa!=null?gdG(s.gpa):''}" placeholder="ví dụ 3,45"></label>`}</div><button type="button" class="gd-del" data-g="sDel" data-s="${s.id}">Xoá học kỳ này</button></details></section>`}).join('');
   const set=`<section class="gd-sec full gd-set"><div class="gd-sf"><button type="button" class="mini ghost" data-g="sAdd">＋ Thêm học kỳ</button></div>
     <details class="gd-more"><summary>Thang điểm chữ đang dùng</summary><label class="gd-fl">Kiểu thang điểm<select data-g="scale">${Object.keys(GDSC).map(k=>`<option value="${k}"${k===G.scale?' selected':''}>${GDSN[k]}</option>`).join('')}</select></label><div class="gd-tbl">${gdScaleTbl(c.T)}</div><p class="gd-hint">Cột giữa là điểm thang 10, cột phải là điểm hệ 4. GPA bằng tổng (điểm hệ 4 × tín chỉ) chia tổng tín chỉ. Xếp loại: từ 3,6 xuất sắc, từ 3,2 giỏi, từ 2,5 khá, từ 2,0 trung bình.</p></details>
-    <details class="gd-more"><summary>Nhập thêm từ file, xoá bảng điểm</summary><label class="gd-imp">⬆ Nhập thêm từ file (giữ nguyên điểm đã nhập)<input type="file" accept=".json,application/json" data-g="imp"></label><button type="button" class="gd-del" data-g="wipe">Xoá cả bảng điểm</button></details></section>`;
+    <details class="gd-more"><summary>Nhập thêm từ file, xoá bảng điểm</summary><label class="gd-imp">⬆ Nhập thêm từ file (giữ nguyên điểm đã nhập)<input type="file" title="Bấm để chọn file trong máy" data-g="imp"></label><button type="button" class="gd-del" data-g="wipe">Xoá cả bảng điểm</button></details></section>`;
   return `${hero}${goal}${grad}<p class="gd-hint gd-tip full">Nhập điểm học phần (thang 10) vào ô điểm của mỗi môn, web tự xếp chữ và tính GPA. Môn chưa có điểm có hai số "cần đạt" kèm điểm chữ: một để năm đó đạt mục tiêu, một để tốt nghiệp xuất sắc. Web giữ mức A cho môn nhiều tín chỉ trước; bấm vòng chữ bên trái để tự chọn mức, các môn khác tính lại.</p>${semH}${set}`}
 const gdMut=f=>{undoPre=JSON.stringify([S,C,M]);f();save()};
 const gdFind=id=>{for(const s of S.grades.sems){const k=s.courses.find(x=>x.id===id);if(k)return[k,s]}return[null,null]};
