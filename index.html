@@ -2277,7 +2277,7 @@ const $=id=>document.getElementById(id);
 function defaults(){return{
  v:1,events:[],skip:{},done:{},focusDone:{},focusLog:{},focusOut:{},timer:null,todos:[],journal:{},inboxSeen:[],vocabSeen:[],places:[['p-nha','Nhà'],['p-truong','Trường'],['p-gym','Phòng gym'],['p-caulong','Sân cầu lông']].map(([id,name])=>({id,name,addr:''})),travel:{},placeMap:{},vocab:[],vocabLog:{},reward:{},lastMode:'R',lastMin:45,healDay:null,buffer:30,
  goal:{bed:'23:30',wake:'06:30',late:'07:00'},sleep:{},
- routine:[['r1','Dậy ngay, không bấm báo lại'],['r2','Uống một ly nước'],['r3','Mở rèm đón nắng, vươn vai'],['r4','Gấp chăn, rửa mặt'],['r5','10 phút từ vựng IELTS'],['r6','Chọn 1 việc quan trọng nhất']].map(([id,text])=>({id,text})),
+ routine:[['r1','Dậy ngay, không bấm báo lại'],['r2','Uống một ly nước'],['r-vitc','Uống DHC kẽm + vitamin C'],['r3','Mở rèm đón nắng, vươn vai'],['r4','Gấp chăn, rửa mặt'],['r5','10 phút từ vựng IELTS'],['r6','Chọn 1 việc quan trọng nhất']].map(([id,text])=>({id,text})),
  routineDone:{},focus:{},why:'Đi du học năm 2030',
  ielts:{target:6.5,dayGoal:60,log:{},tests:[],phases:[
   {id:'p1',when:'12/2026 – 5/2027',text:'Nền tảng: phát âm, từ vựng, ngữ pháp, nghe và đọc cơ bản',done:false},
@@ -2290,7 +2290,7 @@ function defaults(){return{
   ['2029','Tốt nghiệp'],['2029','Có chứng chỉ IELTS đạt mục tiêu'],['2029','Viết CV và bài luận, chuẩn bị chứng minh tài chính'],['2029','Nộp hồ sơ trường và học bổng (xem hạn từng trường)'],
   ['2030','Nhận thư mời, xin visa'],['2030','Đặt vé, tìm chỗ ở, lên đường']].map(([year,text],i)=>({id:'a'+i,year,text,done:false}))}
 }}
-function merge(r){const d=defaults(),s=Object.assign({},d,r||{});for(const k of['goal','ielts','abroad'])s[k]=Object.assign({},d[k],(r||{})[k]||{});return JSON.parse(JSON.stringify(s))}
+function merge(r){const d=defaults(),s=Object.assign({},d,r||{});for(const k of['goal','ielts','abroad'])s[k]=Object.assign({},d[k],(r||{})[k]||{});s.migr=Object.assign({},s.migr||{});if(!s.migr.vitC){s.migr.vitC=1;if(Array.isArray(s.routine)&&!s.routine.some(x=>x&&/vitamin c/i.test(x.text||''))){const i=s.routine.findIndex(x=>x&&x.id==='r2');s.routine.splice(i>=0?i+1:s.routine.length,0,{id:'r-vitc',text:'Uống DHC kẽm + vitamin C'})}}return JSON.parse(JSON.stringify(s))}
 
 /* ---------- lưu trữ ---------- */
 let S=merge(),ref=null,saving=false,dirty=false,timer=null,ready=false;
