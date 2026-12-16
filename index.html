@@ -2290,7 +2290,7 @@ function defaults(){return{
   ['2029','Tốt nghiệp'],['2029','Có chứng chỉ IELTS đạt mục tiêu'],['2029','Viết CV và bài luận, chuẩn bị chứng minh tài chính'],['2029','Nộp hồ sơ trường và học bổng (xem hạn từng trường)'],
   ['2030','Nhận thư mời, xin visa'],['2030','Đặt vé, tìm chỗ ở, lên đường']].map(([year,text],i)=>({id:'a'+i,year,text,done:false}))}
 }}
-function merge(r){const d=defaults(),s=Object.assign({},d,r||{});for(const k of['goal','ielts','abroad'])s[k]=Object.assign({},d[k],(r||{})[k]||{});s.migr=Object.assign({},s.migr||{});if(!s.migr.vitC){s.migr.vitC=1;if(Array.isArray(s.routine)&&!s.routine.some(x=>x&&/vitamin c/i.test(x.text||''))){const i=s.routine.findIndex(x=>x&&x.id==='r2');s.routine.splice(i>=0?i+1:s.routine.length,0,{id:'r-vitc',text:'Uống DHC kẽm + vitamin C'})}}return JSON.parse(JSON.stringify(s))}
+function merge(r){const d=defaults(),s=Object.assign({},d,r||{});for(const k of['goal','ielts','abroad'])s[k]=Object.assign({},d[k],(r||{})[k]||{});s.migr=Object.assign({},s.migr||{});if(!s.migr.td1712){s.migr.td1712=1;if(Array.isArray(s.todos)){for(const[id,t]of[['td1712-1','Đi in bài cho Na'],['td1712-2','Tìm tài liệu môn Cố định, tổng hợp để học dần'],['td1712-3','Làm nền tạm gối sáp toàn hàm'],['td1712-4','Đi chạy bộ với Duy']])if(!s.todos.some(x=>x&&x.id===id))s.todos.push({id,text:t,date:'2026-12-17',doneAt:null})}}if(!s.migr.vitC){s.migr.vitC=1;if(Array.isArray(s.routine)&&!s.routine.some(x=>x&&/vitamin c/i.test(x.text||''))){const i=s.routine.findIndex(x=>x&&x.id==='r2');s.routine.splice(i>=0?i+1:s.routine.length,0,{id:'r-vitc',text:'Uống DHC kẽm + vitamin C'})}}return JSON.parse(JSON.stringify(s))}
 
 /* ---------- lưu trữ ---------- */
 let S=merge(),ref=null,saving=false,dirty=false,timer=null,ready=false;
