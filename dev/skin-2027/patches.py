@@ -37,3 +37,9 @@ function habTiles(k,rd,rDone){const has27=typeof K27LAD!=='undefined'&&typeof K2
 function todayParts(){""")
 # 6) Bông leo theo tiến độ sau mỗi lần vẽ lại
 rep("G=game();const pg=page();","G=game();scnPals();const pg=page();")
+
+# 7) lọ tiết kiệm trong tab Tiền + trang Sức khoẻ (ly nước, buổi tập)
+rep("cmTabs()+(mTab==='lich'||mTab==='vi'?dpCard():'')+body()","cmTabs()+(mTab==='lich'||mTab==='vi'?dpCard()+jarCard():'')+body()")
+rep("    ['du-hoc','globe','Du học',","    ['suc-khoe','drop','Sức khoẻ','Chạm vào ly mỗi lần uống nước, ghi buổi tập trong tuần.',hlBrief(),'#cde8f0',false],\n    ['du-hoc','globe','Du học',")
+_i=s.index("const VIEWS={'diem':vGrades");_j=s.index('\n',_i)+1
+s=s[:_j]+EXTRAS+'\n'+s[_j:]

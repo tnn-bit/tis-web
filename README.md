@@ -26,6 +26,8 @@ Mở địa chỉ đó bằng Chrome, bấm biểu tượng cài đặt ở cu�
 - **Nền cảnh**: núi, đồng cỏ, nhà gỗ vẽ bằng SVG, có Bông, thỏ, Cá và mấy nhân vật chibi (hình vẽ, không phải ảnh thật). Cảnh tự đổi theo giờ (sáng, trưa, chiều, đêm); ở trang Hôm nay có thanh chọn cảnh, bấm **Tự động** để quay lại đổi theo giờ.
 - **Hai tông**: ban ngày là kính sáng chữ đậm, ban đêm là kính tối. Tông sáng sinh từ lớp màu đêm bằng `dev/skin-2027/gen_tone.py`, nên luật màu mới cứ viết cho tông đêm rồi chạy lại là có bản sáng.
 - **Ô thói quen**: thói quen buổi sáng hiện thành ô màu ở trang Hôm nay, chạm vào ô để tick; mỗi ô có chuỗi ngày và 7 chấm của tuần. Mỗi việc xong, hai nhân vật trên đường mòn leo cao thêm một đoạn.
+- **Lọ tiết kiệm** (tab Tiền): chạm vào lọ hoặc bấm +10k, +50k, +100k để bỏ tiền; mỗi lần bỏ là một khoản "Tiết kiệm" trong sổ, lọ đầy dần theo mục tiêu.
+- **Tab Sức khoẻ**: chạm vào ly mỗi lần uống nước, xem nước 7 ngày, ghi buổi tập trong tuần.
 - Tiêu đề vẫn dùng font tròn Grandstander và Cherry Bomb One.
 - Mã nguồn của lớp giao diện nằm trong `dev/skin-2027/` (ghép vào `index.html` bằng `build.py`).
 
