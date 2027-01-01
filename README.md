@@ -21,6 +21,13 @@ Cả trang nằm trong một file `index.html`, không cần cài đặt hay bui
 
 Mở địa chỉ đó bằng Chrome, bấm biểu tượng cài đặt ở cuối thanh địa chỉ (hoặc ⋮ → *Truyền, lưu và chia sẻ* → *Cài đặt trang dưới dạng ứng dụng*) để có biểu tượng riêng.
 
+## Giao diện 2027
+
+- **Nền cảnh**: núi, đồng cỏ, nhà gỗ vẽ bằng SVG, có Bông, thỏ và Cá. Cảnh tự đổi theo giờ (sáng, trưa, chiều, đêm); ở trang Hôm nay có thanh chọn cảnh, bấm **Tự động** để quay lại đổi theo giờ.
+- **Hai tông**: ban ngày là kính sáng chữ đậm, ban đêm là kính tối. Tông sáng sinh từ lớp màu đêm bằng `dev/skin-2027/gen_tone.py`, nên luật màu mới cứ viết cho tông đêm rồi chạy lại là có bản sáng.
+- **Ô thói quen**: thói quen buổi sáng hiện thành ô màu ở trang Hôm nay, chạm vào ô để tick; mỗi ô có chuỗi ngày và 7 chấm của tuần. Mỗi việc xong, Bông leo cao thêm trên đường mòn.
+- Mã nguồn của lớp giao diện nằm trong `dev/skin-2027/` (ghép vào `index.html` bằng `build.py`).
+
 ## Dữ liệu được lưu ở đâu
 
 - **Bản web riêng (repo này):** mọi dữ liệu nằm trong trình duyệt đang dùng (localStorage, ảnh và file trong IndexedDB). Không có gì được gửi lên máy chủ. Đổi máy hoặc xoá dữ liệu trình duyệt là mất, nên thỉnh thoảng bấm **⇅ Sao lưu** ở góc trên để tải file dự phòng.
