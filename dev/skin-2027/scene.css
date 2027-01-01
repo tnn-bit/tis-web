@@ -1,21 +1,21 @@
 /* ===== CẢNH NỀN ===== */
-html{--sk1:#1f1512;--sk2:#2e1f1a;--sk3:#4b342c;--sk4:#6a4a3e;--sun:#9c7164;--hz:#5a4036}
-html[data-scene="sang"]{--sk1:#e6dccb;--sk2:#efe2d4;--sk3:#efd2c0;--sk4:#f7ebdd;--sun:#fff7e8;--hz:#efdccd;
-  --mF1:#e4d1c5;--mF2:#d9c0b3;--mF3:#ecddd2;--mF4:#cfb4a7;--m1:#dcb8a6;--m2:#bb9080;--m3:#eacbb8;--m4:#aa7f70;--sn:#fffdf8;--sn2:#f0e5d9;
-  --g1:#dcd1b6;--g2:#cdc09f;--g3:#bcad89;--p1:#9a7868;--p2:#78594c;--pb1:#bfa596;--pb2:#aa8e7f;--tk:#5a4036;
-  --wl:#c38380;--wl2:#b37470;--rf:#4b342c;--ch:#9c7164;--dr:#4b342c;--wn:#fff3d6;--smk:#ffffff;--rk:#c3ab9c;--tn1:#ecd3c7;--tn2:#d6b2a5;--trail:#ffffff;--flag:#c38380;--bird:#7a5a4e}
-html[data-scene="trua"]{--sk1:#ece5d6;--sk2:#f1e8dc;--sk3:#f5ebe0;--sk4:#fbf6ee;--sun:#fffbf0;--hz:#f3e8dc;
-  --mF1:#eadacf;--mF2:#dfc9bd;--mF3:#f0e3d9;--mF4:#d6beb1;--m1:#e2c2b1;--m2:#c49c8c;--m3:#eed3c2;--m4:#b48a7b;--sn:#ffffff;--sn2:#f3e9de;
-  --g1:#e0d6bb;--g2:#d2c6a5;--g3:#c2b590;--p1:#a07f6f;--p2:#7e5f52;--pb1:#c6ad9f;--pb2:#b29788;--tk:#5a4036;
-  --wl:#c98b87;--wl2:#b97b77;--rf:#4b342c;--ch:#9c7164;--dr:#4b342c;--wn:#fff5dc;--smk:#ffffff;--rk:#cab3a5;--tn1:#f0d9ce;--tn2:#dbb9ad;--trail:#ffffff;--flag:#c38380;--bird:#7a5a4e}
-html[data-scene="chieu"]{--sk1:#a9786f;--sk2:#c79488;--sk3:#e0b49d;--sk4:#f2dcc4;--sun:#ffe9c9;--hz:#deb8a5;
-  --mF1:#b9958b;--mF2:#a8837a;--mF3:#c8a69b;--mF4:#9c776e;--m1:#ad7c6e;--m2:#805a4e;--m3:#d2a391;--m4:#704c41;--sn:#f8ebe0;--sn2:#e5d0c3;
-  --g1:#bba88c;--g2:#aa977b;--g3:#98856b;--p1:#6e5044;--p2:#543b32;--pb1:#94766a;--pb2:#82665b;--tk:#3a2822;
-  --wl:#b26f6b;--wl2:#a2605d;--rf:#3a2822;--ch:#80594e;--dr:#3a2822;--wn:#ffe6b3;--smk:#f7e6da;--rk:#a68b7d;--tn1:#d9b0a4;--tn2:#bf9286;--trail:#fff6ec;--flag:#f0d3c2;--bird:#4b342c}
-html[data-scene="dem"]{--sk1:#1c1310;--sk2:#2b1d18;--sk3:#432e27;--sk4:#634539;--sun:#9c7164;--hz:#553c33;
-  --mF1:#4c372f;--mF2:#402d26;--mF3:#584138;--mF4:#382721;--m1:#5f463c;--m2:#443028;--m3:#765b50;--m4:#3a2821;--sn:#e8e1d1;--sn2:#cbbcae;
-  --g1:#3c2b24;--g2:#34251f;--g3:#2c1f1a;--p1:#30211c;--p2:#251915;--pb1:#402e27;--pb2:#362620;--tk:#1c1310;
-  --wl:#5e453b;--wl2:#523c33;--rf:#2a1c17;--ch:#4b342c;--dr:#2a1c17;--wn:#ffd9a8;--smk:#9c8377;--rk:#513c33;--tn1:#6d5146;--tn2:#5b4238;--trail:#e8e1d1;--flag:#d9a29d;--bird:#e8e1d1}
+html{--sk1:#2a1a1d;--sk2:#3c2629;--sk3:#573a3d;--sk4:#7a5557;--sun:#c38380;--hz:#6a4a4c}
+html[data-scene="sang"]{--sk1:#f3e2df;--sk2:#f7dcd8;--sk3:#f5d1cc;--sk4:#fcefe7;--sun:#fff6ec;--hz:#f8e2dc;
+  --mF1:#f1d8d4;--mF2:#e9c8c4;--mF3:#f6e3df;--mF4:#e2bbb7;--m1:#e4b3ae;--m2:#c98a87;--m3:#f1cfc8;--m4:#ba7b78;--sn:#ffffff;--sn2:#f9ece8;
+  --g1:#f6e4d7;--g2:#efd3c1;--g3:#e7c3ad;--p1:#d39d99;--p2:#bb827f;--pb1:#e7c0bc;--pb2:#dbaeaa;--tk:#a57c72;
+  --wl:#fbf1e6;--wl2:#f0e1d2;--rf:#c38380;--ch:#b57673;--dr:#b57673;--wn:#f0c2a4;--smk:#ffffff;--rk:#e6cbc5;--tn1:#f6d8d3;--tn2:#e8b9b4;--trail:#ffffff;--flag:#c38380;--bird:#a57c72}
+html[data-scene="trua"]{--sk1:#f9f0ea;--sk2:#f9e8e3;--sk3:#f8dfda;--sk4:#fef6f0;--sun:#fffaf2;--hz:#fae9e3;
+  --mF1:#f4dfdb;--mF2:#eccfcb;--mF3:#f8e8e4;--mF4:#e6c3bf;--m1:#e9bfba;--m2:#d09592;--m3:#f4d6cf;--m4:#c38380;--sn:#ffffff;--sn2:#faeeea;
+  --g1:#f8e9dd;--g2:#f1d9c8;--g3:#e9c9b4;--p1:#d8a5a1;--p2:#c18a87;--pb1:#eac7c3;--pb2:#dfb5b1;--tk:#a57c72;
+  --wl:#fdf5ec;--wl2:#f3e6d8;--rf:#c98a87;--ch:#ba7b78;--dr:#ba7b78;--wn:#f2c8ab;--smk:#ffffff;--rk:#ead1cc;--tn1:#f8ddd8;--tn2:#ebc0bb;--trail:#ffffff;--flag:#c38380;--bird:#a57c72}
+html[data-scene="chieu"]{--sk1:#d99c97;--sk2:#e8b1a7;--sk3:#f3cab5;--sk4:#fae5d1;--sun:#ffe9cf;--hz:#f0c6b6;
+  --mF1:#dca9a5;--mF2:#ce9894;--mF3:#e5b9b3;--mF4:#c38b87;--m1:#d2928e;--m2:#ac6d6b;--m3:#e8b3a7;--m4:#9b5f5e;--sn:#fdf1ea;--sn2:#f1dad2;
+  --g1:#ebc8b1;--g2:#dfb79f;--g3:#d2a58d;--p1:#ae7471;--p2:#935d5b;--pb1:#c9948f;--pb2:#ba827d;--tk:#7c504c;
+  --wl:#f6e0cd;--wl2:#e9cfba;--rf:#ac6d6b;--ch:#9b5f5e;--dr:#9b5f5e;--wn:#ffe2b0;--smk:#fdeee6;--rk:#d6aaa3;--tn1:#eec3bb;--tn2:#dba69f;--trail:#fff8f0;--flag:#fff1e6;--bird:#7c504c}
+html[data-scene="dem"]{--sk1:#2a1a1d;--sk2:#3c2629;--sk3:#573a3d;--sk4:#7a5557;--sun:#c38380;--hz:#6a4a4c;
+  --mF1:#5e4345;--mF2:#50383a;--mF3:#6c4e50;--mF4:#473132;--m1:#715153;--m2:#533739;--m3:#8c6668;--m4:#482f31;--sn:#f2e6e1;--sn2:#d8c4c0;
+  --g1:#4b3436;--g2:#412c2e;--g3:#372527;--p1:#3b2729;--p2:#2f1e20;--pb1:#4f3739;--pb2:#442e30;--tk:#241618;
+  --wl:#7c5759;--wl2:#6b494b;--rf:#3b2729;--ch:#583b3d;--dr:#3b2729;--wn:#ffd9a8;--smk:#a2888a;--rk:#614648;--tn1:#7f5c5e;--tn2:#6b494b;--trail:#f2e6e1;--flag:#e3aaa6;--bird:#f2e6e1}
 #sky{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(180deg,var(--sk1),var(--sk2) 34%,var(--sk3) 62%,var(--sk4));pointer-events:none}
 #sky .sc-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sc-pk.far .f1,.sc-pk.far .f3{fill:var(--mF1)}.sc-pk.far .f2{fill:var(--mF2)}.sc-pk.far .f4{fill:var(--mF4)}.sc-pk.far .sn{fill:var(--sn);opacity:.75}.sc-pk.far .sn2{fill:var(--sn2);opacity:.75}

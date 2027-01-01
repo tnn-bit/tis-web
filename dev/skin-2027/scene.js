@@ -4,7 +4,7 @@ const scnAuto=()=>{const h=new Date().getHours();return h>=5&&h<11?'sang':h>=11&
 let scnPick=(()=>{try{const v=localStorage.getItem('ti-scene');return LSCN[v]?v:''}catch(e){return''}})();
 const scnNow=()=>scnPick||scnAuto();
 function scnApply(){const s=scnNow(),r=document.documentElement;if(r.dataset.scene===s)return false;r.dataset.scene=s;r.dataset.tone=s==='dem'?'dark':'light';
-  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content={sang:'#ebe1d3',trua:'#efe8dc',chieu:'#b98a80',dem:'#1c1310'}[s];return true}
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content={sang:'#f5e2de',trua:'#f9ede8',chieu:'#dda29c',dem:'#2a1a1d'}[s];return true}
 function scnSet(v){scnPick=LSCN[v]?v:'';try{scnPick?localStorage.setItem('ti-scene',scnPick):localStorage.removeItem('ti-scene')}catch(e){}scnApply();scnPals()}
 scnApply();
 const scnPt=(pts,t)=>{let tot=0;const seg=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);tot+=d}

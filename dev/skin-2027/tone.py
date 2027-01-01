@@ -9,7 +9,7 @@ ISLAND=re.compile(r'\.mv\b|\.mv-|\.pal\b|\.sc-|#sky|\.cv-|\.cover\b|#focus|\.fz-
 TEXT={'color','fill','stroke','-webkit-text-fill-color','caret-color','text-decoration-color','text-decoration','-webkit-text-stroke','-webkit-text-stroke-color'}
 VARS_T={'--pk':'--pkT','--pk2':'--pk2T','--st':'--stT','--lv':'--lvT','--gc':'--gcT'}
 NAMED={'white':(255,255,255,1),'black':(0,0,0,1)}
-INK=(75,52,44);LINE=(120,88,76)
+INK=(75,52,44);LINE=(176,122,118)
 def parse_hex(h):
     h=h[1:]
     if len(h) in(3,4): h=''.join(c*2 for c in h)
@@ -28,16 +28,16 @@ def warm(c):
     r,g,b,a=c;h,l,s=hls(r,g,b);H=h*360
     if s<.08: return None
     if 222<=H<=300:                      # indigo, tím: nền và chữ của giao diện -> trục nâu / đào
-        return (*from_hls(16/360,l,min(.3,s*.55) if l<.4 else s*.42),a)
+        return (*from_hls(352/360,l,min(.3,s*.5)),a) if l<.4 else (*from_hls(8/360,l,s*.5),a)
     if 300<H<=345:                       # hồng -> hồng đất
-        return (*from_hls(3/360,l*.86 if l>.55 else l,s*.46),a)
+        return (*from_hls(3/360,l*.88 if l>.55 else l,s*.5),a)
     if H>345 or H<12:                    # đỏ hồng -> đỏ đất
         return (*from_hls(4/360,l,s*.6),a)
     if 12<=H<=32: return (*from_hls(h,l,s*.8),a)
     if 32<H<=62:                         # vàng -> đào
-        return (*from_hls(26/360,l,s*.55),a)
+        return (*from_hls(24/360,l,s*.6),a)
     if 62<H<=170: return (*from_hls(h,l,s*.45),a)   # lục -> xanh xô thơm
-    return (*from_hls(12/360,l*.94 if l>.6 else l,s*.34),a)      # lam -> nâu hồng nhạt
+    return (*from_hls(6/360,l*.94 if l>.6 else l,s*.36),a)      # lam -> hồng bụi
 # ---------- 2) tông sáng ----------
 def m_text(c,prop):
     r,g,b,a=c
@@ -54,7 +54,7 @@ def m_bg(c):
     r,g,b,a=c
     if a<=.02: return None
     h,l,s=hls(r,g,b)
-    if l>.86 and s<.25 and a<.95: return (253,249,242,min(.86,.3+a*1.45))
+    if l>.86 and s<.25 and a<.95: return (255,251,249,min(.86,.3+a*1.45))
     if l<.4:
         if a<.26: return (*LINE,a*.55)
         return (*from_hls(h,.95-l*.2,min(s,.5)*.7),a if a<1 else 1)
@@ -64,16 +64,16 @@ def m_border(c):
     if a<=.02: return None
     h,l,s=hls(r,g,b)
     if l>.86 and s<.25 and a<.95: return (*LINE,min(.34,a*.8+.07))
-    if l<.4 and a>.25: return (255,252,246,.7)
+    if l<.4 and a>.25: return (255,253,251,.7)
     return None
 def m_shadow(c,prop):
     r,g,b,a=c
     if a<=.02: return None
     h,l,s=hls(r,g,b)
     if prop=='text-shadow':
-        return (255,252,246,min(.7,a*.7)) if l<.4 else None
-    if l<.4: return (96,66,54,a*.32)
-    if l>.86 and s<.25 and a<.95: return (255,252,246,min(.95,a*2.6+.1))
+        return (255,252,250,min(.7,a*.7)) if l<.4 else None
+    if l<.4: return (140,84,84,a*.3)
+    if l>.86 and s<.25 and a<.95: return (255,253,251,min(.95,a*2.6+.1))
     return None
 COL=re.compile(r'#[0-9a-fA-F]{8}\b|#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3,4}\b|rgba?\([^()]*\)|\b(?:white|black)\b')
 def parse_col(t):

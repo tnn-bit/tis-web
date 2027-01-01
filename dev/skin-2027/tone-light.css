@@ -1,14 +1,14 @@
 /* ===== TÔNG SÁNG: biến màu + chỉnh tay ===== */
 html{--pkT:var(--pk);--pk2T:var(--pk2);--stT:var(--st);--lvT:var(--lv)}
-html[data-tone="light"]{--txt:#4b342c;--txt2:#7a574b;--txt3:#a48676;--pk:#dba9a5;--pk2:#c38380;--lv:#d8b69f;--st:#e0bf9f;
-  --pkT:#a65d5a;--pk2T:#98514f;--stT:#94663f;--lvT:#8c6557;
-  --gl:rgba(253,249,242,.6);--gl2:rgba(253,249,242,.84);--ln:rgba(120,88,76,.18);
-  --rose:var(--pkT);--rod:var(--pkT);--ro:var(--pk2T);--gold:var(--stT);--gold2:rgba(156,113,100,.32);
-  --blush:rgba(253,249,242,.46);--blush2:rgba(253,249,242,.66);--pink:rgba(120,88,76,.2);--edge:rgba(120,88,76,.2);--edge2:rgba(120,88,76,.2);--pxo:rgba(120,88,76,.2);--ol:rgba(120,88,76,.3);color-scheme:light}
+html[data-tone="light"]{--txt:#4b342c;--txt2:#8a5f5a;--txt3:#b5928c;--pk:#e6b3af;--pk2:#c38380;--lv:#e8c8b5;--st:#ecc9a9;
+  --pkT:#b0605d;--pk2T:#a25552;--stT:#a9745a;--lvT:#a06a66;
+  --gl:rgba(255,251,249,.62);--gl2:rgba(255,251,249,.86);--ln:rgba(176,122,118,.22);
+  --rose:var(--pkT);--rod:var(--pkT);--ro:var(--pk2T);--gold:var(--stT);--gold2:rgba(195,131,128,.3);
+  --blush:rgba(255,251,249,.5);--blush2:rgba(255,251,249,.7);--pink:rgba(176,122,118,.22);--edge:rgba(176,122,118,.22);--edge2:rgba(176,122,118,.22);--pxo:rgba(176,122,118,.22);--ol:rgba(176,122,118,.32);color-scheme:light}
 /* tờ nhập buổi: nền đặc hơn để chữ không lẫn với trang phía sau */
 #sheet{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
-html[data-tone="dark"] #sheet{background:#140c0a8c}html[data-tone="dark"] #sheet form{background:#4b342cf4;box-shadow:0 0 0 1px #ffffff26}
-html[data-tone="light"] #sheet{background:rgba(75,52,44,.3)}
-html[data-tone="light"] #sheet form{background:rgba(252,248,241,.97);box-shadow:0 -24px 60px -24px rgba(75,52,44,.4),0 0 0 1px rgba(255,252,246,.9)}
+html[data-tone="dark"] #sheet{background:#1a0f118c}html[data-tone="dark"] #sheet form{background:#4f3336f4;box-shadow:0 0 0 1px #ffffff26}
+html[data-tone="light"] #sheet{background:rgba(140,84,84,.28)}
+html[data-tone="light"] #sheet form{background:rgba(255,251,249,.97);box-shadow:0 -24px 60px -24px rgba(140,84,84,.38),0 0 0 1px rgba(255,255,255,.92)}
 /* màu chữ theo điểm chữ (A, B, C, D) cho nền sáng */
 html[data-tone="light"] #view .gd-sec .g-a{--gcT:#4f7a4e}html[data-tone="light"] #view .gd-sec .g-b{--gcT:#5b6ea3}html[data-tone="light"] #view .gd-sec .g-c{--gcT:#94663f}html[data-tone="light"] #view .gd-sec .g-d{--gcT:#a8504f}

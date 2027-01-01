@@ -25,7 +25,8 @@ Mở địa chỉ đó bằng Chrome, bấm biểu tượng cài đặt ở cu�
 
 - **Nền cảnh**: núi, đồng cỏ, nhà gỗ vẽ bằng SVG, có Bông, thỏ, Cá và mấy nhân vật chibi (hình vẽ, không phải ảnh thật). Cảnh tự đổi theo giờ (sáng, trưa, chiều, đêm); ở trang Hôm nay có thanh chọn cảnh, bấm **Tự động** để quay lại đổi theo giờ.
 - **Bảng màu chủ đạo**: kem `#E8E1D1`, đào `#D8B69F`, hồng đất `#C38380`, nâu hồng `#9C7164`, nâu đậm `#4B342C`. `dev/skin-2027/tone.py` đổi lớp màu đêm cũ (tím) sang bảng màu này khi ghép trang.
-- **Hai tông**: ban ngày là kính sáng chữ nâu đậm, ban đêm là kính nâu tối. Tông sáng cũng do `tone.py` sinh từ lớp màu đêm, nên luật màu mới cứ viết cho tông đêm rồi chạy lại `build.py` là có bản sáng.
+- Hồng đất, đào và kem là màu chính của nền, cảnh và nút; nâu đậm chỉ dùng cho chữ.
+- **Hai tông**: ban ngày là kính trắng hồng chữ nâu đậm, ban đêm là kính màu gỗ hồng tối. Tông sáng cũng do `tone.py` sinh từ lớp màu đêm, nên luật màu mới cứ viết cho tông đêm rồi chạy lại `build.py` là có bản sáng.
 - **Ô thói quen**: thói quen buổi sáng hiện thành ô màu ở trang Hôm nay, chạm vào ô để tick; mỗi ô có chuỗi ngày và 7 chấm của tuần. Mỗi việc xong, hai nhân vật trên đường mòn leo cao thêm một đoạn.
 - **Lọ tiết kiệm** (tab Tiền): chạm vào lọ hoặc bấm +10k, +50k, +100k để bỏ tiền; mỗi lần bỏ là một khoản "Tiết kiệm" trong sổ, lọ đầy dần theo mục tiêu. Lỡ tay thì bấm **Hoàn tác** ngay dưới lọ để lấy lại lần bỏ gần nhất.
 - **Tab Sức khoẻ**: chạm vào ly mỗi lần uống nước, xem nước 7 ngày, ghi buổi tập trong tuần.

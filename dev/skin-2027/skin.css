@@ -1,7 +1,7 @@
 /* ===== SKIN 2027: kính mờ trên nền cảnh, chữ tiêu đề serif đậm ===== */
-:root{--txt:#f5eee3;--txt2:#dcc6b6;--txt3:#b39687;--pk:#d9a29d;--pk2:#c38380;--lv:#d8b69f;--st:#e8cdb4;--gl:#4b342cbd;--gl2:#5e4338d6;
-  --gbg:linear-gradient(170deg,#5c4237bd,#3a2822bd);--gbd:#ffffff26;--gsh:0 30px 60px -34px #140c0a;--cbg:#4b342cad;--npill:linear-gradient(90deg,#ffffff2e,#ffffff16);--inv:#3a2822;--hglow:#140c0a99;--ring:#d9a29d}
-html[data-tone="light"]{--gbg:linear-gradient(170deg,rgba(252,248,241,.86),rgba(246,238,227,.7));--gbd:rgba(255,252,246,.9);--gsh:0 26px 60px -34px rgba(75,52,44,.5);--cbg:rgba(252,248,241,.72);--npill:rgba(255,252,246,.94);--inv:#fffaf3;--hglow:rgba(255,250,242,.8);--ring:#c38380}
+:root{--txt:#f9f0ea;--txt2:#e8d0cb;--txt3:#c0a09c;--pk:#e3aaa6;--pk2:#c38380;--lv:#e6c6b4;--st:#f0d3b8;--gl:#4f3336bd;--gl2:#624245d6;
+  --gbg:linear-gradient(170deg,#634447bd,#3f282abd);--gbd:#ffffff26;--gsh:0 30px 60px -34px #1a0f11;--cbg:#4f3336ad;--npill:linear-gradient(90deg,#ffffff2e,#ffffff16);--inv:#3f282a;--hglow:#1a0f1199;--ring:#e3aaa6}
+html[data-tone="light"]{--gbg:linear-gradient(170deg,rgba(255,252,250,.88),rgba(254,245,241,.72));--gbd:rgba(255,255,255,.92);--gsh:0 26px 60px -34px rgba(160,96,94,.45);--cbg:rgba(255,251,249,.76);--npill:rgba(255,255,255,.96);--inv:#fff;--hglow:rgba(255,249,246,.82);--ring:#c38380}
 /* --- khung kính chính --- */
 body:not([data-page="hom-nay"]) #view,.tspread,.tday,.deck{background:var(--gbg)!important;box-shadow:var(--gsh),0 0 0 1px var(--gbd)!important;backdrop-filter:blur(26px) saturate(1.25)!important;-webkit-backdrop-filter:blur(26px) saturate(1.25)!important}
 /* --- thanh bên --- */
@@ -11,7 +11,7 @@ nav{background:var(--gbg)!important;box-shadow:var(--gsh),0 0 0 1px var(--gbd)!i
   .brand27{display:block;padding:18px 18px 16px;margin:0 0 10px;border-bottom:1px solid var(--ln)}
   .brand27 b{display:block;font:400 44px/1 'Cherry Bomb One','Grandstander',sans-serif;letter-spacing:0;color:var(--txt)}
   .brand27 span{display:block;margin-top:9px;font:800 10.5px/1 var(--body);letter-spacing:.34em;text-transform:uppercase;color:var(--txt2)}
-  nav a[aria-current=page]{background:var(--npill)!important;color:var(--txt)!important;box-shadow:0 8px 18px -12px rgba(60,40,32,.6),inset 0 0 0 1px var(--gbd)!important}
+  nav a[aria-current=page]{background:var(--npill)!important;color:var(--txt)!important;box-shadow:0 8px 18px -12px rgba(140,84,84,.55),inset 0 0 0 1px var(--gbd)!important}
 }
 header h1{white-space:nowrap}
 /* --- lời chào trang Hôm nay --- */
@@ -23,7 +23,7 @@ header h1{white-space:nowrap}
 .h27-sub{margin:16px 0 0;max-width:27em;font:700 15.5px/1.45 var(--body);color:var(--txt);text-shadow:0 1px 14px var(--hglow)}
 .h27-r{display:flex;flex-direction:column;align-items:flex-end;gap:12px;flex:0 0 auto}
 .h27-chips{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}
-.h27-chip,.h27-bar{background:var(--cbg);box-shadow:0 0 0 1px var(--gbd),0 14px 26px -18px rgba(60,40,32,.55);backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35)}
+.h27-chip,.h27-bar{background:var(--cbg);box-shadow:0 0 0 1px var(--gbd),0 14px 26px -18px rgba(140,84,84,.5);backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35)}
 .h27-chip{display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:999px;font:700 13px/1 var(--body);color:var(--txt)!important;text-decoration:none!important;white-space:nowrap}
 .h27-chip b{font:800 14.5px/1 var(--body)}.h27-chip i{width:1px;height:12px;margin:0 2px;background:currentColor;opacity:.35}
 .h27-chip svg{width:16px;height:16px;flex:0 0 auto;color:var(--ring)}.h27-chip+.h27-chip svg{color:var(--lvT)}
@@ -53,10 +53,10 @@ header h1{white-space:nowrap}
 .grp-hab h3{font-size:19px}
 .tl-note{margin:0 0 8px;font:700 12.5px/1.4 var(--body);color:var(--txt2)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:12px;margin:6px 0 14px}
-.tile{--t1:#f0cfca;--t2:#e3b3ae;--t3:#b98480;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:132px;margin:0!important;padding:13px 13px 11px!important;border:0!important;border-radius:22px!important;text-align:left;cursor:pointer;
-  background:linear-gradient(165deg,var(--t1),var(--t2))!important;background:linear-gradient(165deg,color-mix(in srgb,var(--t1) 46%,#fffaf3),color-mix(in srgb,var(--t2) 38%,#fffaf3))!important;box-shadow:inset 0 0 0 1.5px #ffffffb3,0 14px 24px -18px var(--t3)!important;color:#4b342c!important;transform:none!important;transition:box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.tile{--t1:#f8d6d3;--t2:#efbcb8;--t3:#c98a87;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:132px;margin:0!important;padding:13px 13px 11px!important;border:0!important;border-radius:22px!important;text-align:left;cursor:pointer;
+  background:linear-gradient(165deg,var(--t1),var(--t2))!important;background:linear-gradient(165deg,color-mix(in srgb,var(--t1) 50%,#fffdfb),color-mix(in srgb,var(--t2) 40%,#fffdfb))!important;box-shadow:inset 0 0 0 1.5px #ffffffb3,0 14px 24px -18px var(--t3)!important;color:#4b342c!important;transform:none!important;transition:box-shadow .2s;-webkit-tap-highlight-color:transparent}
 .tile.done{background:linear-gradient(165deg,var(--t1),var(--t2))!important;box-shadow:inset 0 0 0 1.5px #ffffffc4,0 16px 26px -16px var(--t3)!important}
-.tile.t1{--t1:#f3dfcc;--t2:#e6c6ae;--t3:#b8906f}.tile.t2{--t1:#f3eddf;--t2:#e6dcc6;--t3:#a99a7c}.tile.t3{--t1:#e6d0c6;--t2:#d3b3a6;--t3:#9c7164}.tile.t4{--t1:#f0dcd9;--t2:#e2c3c2;--t3:#b08a88}.tile.t5{--t1:#efe2d0;--t2:#dfcbb0;--t3:#a88d6c}
+.tile.t1{--t1:#fbe3d1;--t2:#f3ccb3;--t3:#d3a184}.tile.t2{--t1:#faf1e3;--t2:#f1e2cb;--t3:#cdb995}.tile.t3{--t1:#f6d9de;--t2:#ecbcc6;--t3:#c78e9b}.tile.t4{--t1:#fde8e1;--t2:#f6d1c7;--t3:#d9a596}.tile.t5{--t1:#f3dcd9;--t2:#e6bfbb;--t3:#bd8e8a}
 .tl-ic{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:20px;line-height:1;background:#ffffffe0;box-shadow:0 5px 10px -7px #00000066}
 .tile input,.tl-ck{position:absolute!important;top:12px;right:12px;width:30px!important;height:30px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;appearance:none!important;-webkit-appearance:none!important;
   background:#ffffffd4 center/15px no-repeat!important;box-shadow:inset 0 0 0 2px #ffffff,0 4px 9px -6px #00000080!important;cursor:pointer;opacity:1!important}
