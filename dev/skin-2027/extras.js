@@ -2,16 +2,18 @@
 let jarAcc=(()=>{try{return localStorage.getItem('ti-jar-acc')==='wallet'?'wallet':'bank'}catch(e){return'bank'}})(),jarPop=0;
 function jarSVG(lv,has){const h=has?Math.max(7,92*lv):0,y=(124-h).toFixed(1);
   return `<svg viewBox="0 0 110 130" aria-hidden="true"><defs><clipPath id="jarC"><path d="M22 40q0-9 10-9h46q10 0 10 9l4 70q0 14-14 14H32q-14 0-14-14z"/></clipPath>
-    <pattern id="jarD" width="17" height="17" patternUnits="userSpaceOnUse"><rect width="17" height="17" fill="#ffd25f"/><circle cx="4.5" cy="4.5" r="2.7" fill="#fff" opacity=".8"/><circle cx="13" cy="13" r="2.7" fill="#fff" opacity=".8"/></pattern></defs>
+    <pattern id="jarD" width="17" height="17" patternUnits="userSpaceOnUse"><rect width="17" height="17" fill="#e9c994"/><circle cx="4.5" cy="4.5" r="2.7" fill="#fff" opacity=".8"/><circle cx="13" cy="13" r="2.7" fill="#fff" opacity=".8"/></pattern></defs>
     <path class="jg" d="M22 40q0-9 10-9h46q10 0 10 9l4 70q0 14-14 14H32q-14 0-14-14z"/>
-    <g clip-path="url(#jarC)"><rect class="jf" x="10" y="${y}" width="90" height="${(h+4).toFixed(1)}" fill="url(#jarD)"/>${has?`<ellipse cx="55" cy="${y}" rx="44" ry="4.5" fill="#ffe59a"/>`:''}</g>
+    <g clip-path="url(#jarC)"><rect class="jf" x="10" y="${y}" width="90" height="${(h+4).toFixed(1)}" fill="url(#jarD)"/>${has?`<ellipse cx="55" cy="${y}" rx="44" ry="4.5" fill="#f3dcb4"/>`:''}</g>
     <path class="jo" d="M22 40q0-9 10-9h46q10 0 10 9l4 70q0 14-14 14H32q-14 0-14-14z"/><path class="jh" d="M30 46q-1 30 1 62"/>
     <rect class="jn" x="27" y="24" width="56" height="9" rx="4.5"/><rect class="jl" x="31" y="10" width="48" height="16" rx="7"/><path class="jl2" d="M37 15h36"/></svg>`}
-function jarCard(){const c=mcalc(new Date()),g=M.settings.goal||0,sv=Math.max(0,c.saved),lv=g?Math.min(1,sv/g):0,pc=g?Math.round(sv/g*100):0,dl=parse(M.settings.deadline);
+const jarLast=()=>{for(let i=M.items.length-1;i>=0;i--)if(String(M.items[i].id).startsWith('jar'))return M.items[i];return null};
+function jarCard(){const last=jarLast(),c=mcalc(new Date()),g=M.settings.goal||0,sv=Math.max(0,c.saved),lv=g?Math.min(1,sv/g):0,pc=g?Math.round(sv/g*100):0,dl=parse(M.settings.deadline);
   return `<section class="jar27 full${jarPop?' pop':''}" aria-label="Lọ tiết kiệm"><button class="jar-b" type="button" data-jar="add" data-a="10000" aria-label="Bỏ 10.000đ vào lọ tiết kiệm" title="Chạm để bỏ 10k vào lọ">${jarSVG(lv,sv>0)}${jarPop?`<i class="jar-coin" aria-hidden="true"></i><i class="jar-up" aria-hidden="true">+${kf(jarPop)}</i>`:''}</button>
     <div class="jar-m"><span class="jar-e">lọ tiết kiệm</span><b class="jar-n">${hidev(vnd(sv))}</b><span class="jar-s">${g?`${pc}% mục tiêu ${kf(g)} · hạn ${dm(dl)}/${dl.getFullYear()}`:'Chưa đặt mục tiêu. Đặt ở tab Ngân sách nha.'}</span>
       <div class="jar-q">${[10000,50000,100000].map(a=>`<button type="button" class="mini" data-jar="add" data-a="${a}">+${kf(a)}</button>`).join('')}<input id="jarAmt" inputmode="decimal" placeholder="số khác" aria-label="Số tiền khác bỏ vào lọ" maxlength="12"><button type="button" class="mini" data-jar="custom">Bỏ vào</button></div>
-      <div class="jar-f"><button type="button" class="jar-acc" data-jar="acc" title="Đổi nơi lấy tiền">lấy từ ${accN(jarAcc)[2]} ${accN(jarAcc)[1]} ▾</button><span>Chạm vào lọ để bỏ nhanh 10k.</span></div></div></section>`}
+      <div class="jar-f"><button type="button" class="jar-acc" data-jar="acc" title="Đổi nơi lấy tiền">lấy từ ${accN(jarAcc)[2]} ${accN(jarAcc)[1]} ▾</button><span>Chạm vào lọ để bỏ nhanh 10k.</span></div>
+      ${last?`<button type="button" class="mini jar-undo" data-jar="undo">↩ Hoàn tác ${kf(last.a)} vừa bỏ${last.d===todayK()?'':' ngày '+dm(parse(last.d))}</button>`:''}</div></section>`}
 function jarParse(s){s=String(s||'').trim().toLowerCase().replace(/\s|đ/g,'');const m=/^([\d.,]+)(k|tr|m)?$/.exec(s);if(!m)return 0;
   if(m[2]){const n=parseFloat(m[1].replace(/\./g,'').replace(',','.'));return Math.round(n*(m[2]==='k'?1e3:1e6))}
   const n=parseInt(m[1].replace(/[.,]/g,''),10)||0;return n<1000?n*1000:n}
@@ -21,6 +23,7 @@ function jarAdd(a){a=Math.round(a);if(!(a>0)){toast('Nhập số tiền trước
 $('view').addEventListener('click',e=>{const b=e.target.closest('[data-jar]');if(!b)return;const a=b.dataset.jar;
   if(a==='add'){jarAdd(+b.dataset.a);return}
   if(a==='custom'){const el=$('jarAmt');jarAdd(jarParse(el&&el.value));return}
+  if(a==='undo'){const it=jarLast();if(!it)return;undoPre=JSON.stringify([S,C,M]);M.items=M.items.filter(x=>x!==it);msave();render();toast(`Đã lấy lại ${vnd(it.a)} khỏi lọ · còn ${kf(mcalc(new Date()).saved)}`,1);return}
   if(a==='acc'){jarAcc=jarAcc==='bank'?'wallet':'bank';try{localStorage.setItem('ti-jar-acc',jarAcc)}catch(x){}b.textContent=`lấy từ ${accN(jarAcc)[2]} ${accN(jarAcc)[1]} ▾`}});
 $('view').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='jarAmt'){e.preventDefault();jarAdd(jarParse(e.target.value))}});
 

@@ -1,14 +1,14 @@
 /* ===== TÔNG SÁNG: biến màu + chỉnh tay ===== */
 html{--pkT:var(--pk);--pk2T:var(--pk2);--stT:var(--st);--lvT:var(--lv)}
-html[data-tone="light"]{--txt:#2a2552;--txt2:#514a86;--txt3:#8781b1;--pk:#ffb0cf;--pk2:#f48fb8;--lv:#b9a8f5;--st:#f6c65a;
-  --pkT:#c2487c;--pk2T:#b83f73;--stT:#a06a10;--lvT:#6a56cc;
-  --gl:rgba(255,255,255,.56);--gl2:rgba(255,255,255,.8);--ln:rgba(86,76,150,.16);
-  --rose:var(--pkT);--rod:var(--pkT);--ro:var(--pk2T);--gold:var(--stT);--gold2:rgba(190,150,70,.32);
-  --blush:rgba(255,255,255,.42);--blush2:rgba(255,255,255,.62);--pink:rgba(86,76,150,.2);--edge:rgba(86,76,150,.18);--edge2:rgba(86,76,150,.18);--pxo:rgba(86,76,150,.18);--ol:rgba(86,76,150,.28);color-scheme:light}
+html[data-tone="light"]{--txt:#4b342c;--txt2:#7a574b;--txt3:#a48676;--pk:#dba9a5;--pk2:#c38380;--lv:#d8b69f;--st:#e0bf9f;
+  --pkT:#a65d5a;--pk2T:#98514f;--stT:#94663f;--lvT:#8c6557;
+  --gl:rgba(253,249,242,.6);--gl2:rgba(253,249,242,.84);--ln:rgba(120,88,76,.18);
+  --rose:var(--pkT);--rod:var(--pkT);--ro:var(--pk2T);--gold:var(--stT);--gold2:rgba(156,113,100,.32);
+  --blush:rgba(253,249,242,.46);--blush2:rgba(253,249,242,.66);--pink:rgba(120,88,76,.2);--edge:rgba(120,88,76,.2);--edge2:rgba(120,88,76,.2);--pxo:rgba(120,88,76,.2);--ol:rgba(120,88,76,.3);color-scheme:light}
 /* tờ nhập buổi: nền đặc hơn để chữ không lẫn với trang phía sau */
 #sheet{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
-html[data-tone="dark"] #sheet{background:#0b07268c}html[data-tone="dark"] #sheet form{background:#2b2464f4;box-shadow:0 0 0 1px #ffffff26}
-html[data-tone="light"] #sheet{background:rgba(60,50,120,.3)}
-html[data-tone="light"] #sheet form{background:rgba(250,248,255,.97);box-shadow:0 -24px 60px -24px rgba(60,50,130,.4),0 0 0 1px rgba(255,255,255,.9)}
+html[data-tone="dark"] #sheet{background:#140c0a8c}html[data-tone="dark"] #sheet form{background:#4b342cf4;box-shadow:0 0 0 1px #ffffff26}
+html[data-tone="light"] #sheet{background:rgba(75,52,44,.3)}
+html[data-tone="light"] #sheet form{background:rgba(252,248,241,.97);box-shadow:0 -24px 60px -24px rgba(75,52,44,.4),0 0 0 1px rgba(255,252,246,.9)}
 /* màu chữ theo điểm chữ (A, B, C, D) cho nền sáng */
-html[data-tone="light"] #view .gd-sec .g-a{--gcT:#27803c}html[data-tone="light"] #view .gd-sec .g-b{--gcT:#4558c0}html[data-tone="light"] #view .gd-sec .g-c{--gcT:#96620c}html[data-tone="light"] #view .gd-sec .g-d{--gcT:#bf3c67}
+html[data-tone="light"] #view .gd-sec .g-a{--gcT:#4f7a4e}html[data-tone="light"] #view .gd-sec .g-b{--gcT:#5b6ea3}html[data-tone="light"] #view .gd-sec .g-c{--gcT:#94663f}html[data-tone="light"] #view .gd-sec .g-d{--gcT:#a8504f}

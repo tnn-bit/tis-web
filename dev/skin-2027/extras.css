@@ -1,11 +1,11 @@
 /* ===== LỌ TIẾT KIỆM ===== */
 :root{--jg:#ffffff1c;--jo:#ffffffa6;--hlg:#ffffff14;--hlo:#ffffffb0}
-html[data-tone="light"]{--jg:rgba(255,255,255,.6);--jo:rgba(86,76,150,.5);--hlg:rgba(255,255,255,.55);--hlo:rgba(86,76,150,.5)}
+html[data-tone="light"]{--jg:rgba(255,252,246,.6);--jo:rgba(120,88,76,.55);--hlg:rgba(255,252,246,.55);--hlo:rgba(120,88,76,.55)}
 .jar27{display:flex;align-items:center;gap:18px;margin:10px 0 0;padding:14px 18px;border-radius:26px;background:var(--blush2);box-shadow:inset 0 0 0 1px var(--ln)}
 .jar-b{position:relative;flex:0 0 auto;width:96px;margin:0!important;padding:0!important;min-width:0!important;min-height:0!important;border:0!important;background:none!important;box-shadow:none!important;cursor:pointer;transform:none!important;-webkit-tap-highlight-color:transparent}
 .jar-b svg{display:block;width:100%;height:auto;overflow:visible}
 .jar-b .jg{fill:var(--jg)}.jar-b .jo{fill:none;stroke:var(--jo);stroke-width:3}.jar-b .jh{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;opacity:.5}
-.jar-b .jn{fill:var(--jo)}.jar-b .jl{fill:#f79cc2}.jar-b .jl2{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:.55}
+.jar-b .jn{fill:var(--jo)}.jar-b .jl{fill:#c38380}.jar-b .jl2{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:.55}
 .jar-b:active svg{transform:scale(.97)}
 .jar-m{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
 .jar-e{font:800 10.5px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--lvT)}
@@ -13,9 +13,10 @@ html[data-tone="light"]{--jg:rgba(255,255,255,.6);--jo:rgba(86,76,150,.5);--hlg:
 .jar-s{font:700 12.5px/1.35 var(--body);color:var(--txt2)}
 .jar-q{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
 .jar-q input{width:92px!important;min-height:32px!important;padding:4px 10px!important;font-size:12.5px!important;border-radius:999px!important}
+.jar-undo{align-self:flex-start;margin-top:8px!important}
 .jar-f{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-top:6px;font:700 11.5px/1.4 var(--body);color:var(--txt3)}
 .jar-acc{margin:0!important;padding:0!important;min-height:0!important;border:0!important;background:none!important;box-shadow:none!important;font:800 11.5px/1.4 var(--body)!important;color:var(--txt2)!important;text-decoration:underline dotted;cursor:pointer;transform:none!important}
-.jar-coin{position:absolute;left:50%;top:-10px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#ffd25f;box-shadow:inset 0 0 0 2.5px #f0b63a;animation:jarDrop .55s cubic-bezier(.5,0,.8,.6) forwards;pointer-events:none}
+.jar-coin{position:absolute;left:50%;top:-10px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#e9c994;box-shadow:inset 0 0 0 2.5px #c99a6b;animation:jarDrop .55s cubic-bezier(.5,0,.8,.6) forwards;pointer-events:none}
 .jar-up{position:absolute;left:50%;top:-8px;transform:translateX(-50%);font:800 13px/1 var(--body);font-style:normal;color:var(--txt);white-space:nowrap;animation:jarUp 1s ease-out forwards;pointer-events:none}
 .jar27.pop .jar-b svg{animation:jarPop .42s cubic-bezier(.3,1.5,.5,1) .3s}
 @keyframes jarDrop{0%{opacity:0;transform:translateY(-14px)}20%{opacity:1}100%{opacity:0;transform:translateY(58px)}}
@@ -27,19 +28,19 @@ html[data-tone="light"]{--jg:rgba(255,255,255,.6);--jo:rgba(86,76,150,.5);--hlg:
 .hl-glass{flex:0 0 auto;width:150px;margin:0!important;padding:0!important;min-width:0!important;min-height:0!important;border:0!important;background:none!important;box-shadow:none!important;cursor:pointer;transform:none!important;-webkit-tap-highlight-color:transparent}
 .hl-glass svg{display:block;width:100%;height:auto;overflow:visible}
 .hl-glass .gl{fill:var(--hlg)}.hl-glass .go{fill:none;stroke:var(--hlo);stroke-width:3.2;stroke-linejoin:round}.hl-glass .gh{fill:none;stroke:#fff;stroke-width:4.5;stroke-linecap:round;opacity:.45}
-.hl-glass .wt{fill:#7cc4f3;transition:y .4s cubic-bezier(.3,1.3,.5,1),height .4s cubic-bezier(.3,1.3,.5,1)}.hl-glass .bb{fill:#fff;opacity:.55}
+.hl-glass .wt{fill:#a9c9d9;transition:y .4s cubic-bezier(.3,1.3,.5,1),height .4s cubic-bezier(.3,1.3,.5,1)}.hl-glass .bb{fill:#fff;opacity:.55}
 .hl-glass.pop{animation:hlPop .38s cubic-bezier(.3,1.5,.5,1)}
 @keyframes hlPop{0%{transform:scale(.95)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
 .hl-side{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
 .hl-big{font:900 58px/1 var(--display);color:var(--txt)}
 .hl-of{font:700 13px/1.2 var(--body);color:var(--txt2)}
-.hl-dots{display:flex;flex-wrap:wrap;gap:5px;max-width:190px;margin:8px 0 10px}.hl-dots i{width:11px;height:11px;border-radius:50%;background:var(--ln)}.hl-dots i.on{background:#7cc4f3}
+.hl-dots{display:flex;flex-wrap:wrap;gap:5px;max-width:190px;margin:8px 0 10px}.hl-dots i{width:11px;height:11px;border-radius:50%;background:var(--ln)}.hl-dots i.on{background:#a9c9d9}
 .hl-goal{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;font:700 12.5px/1.3 var(--body);color:var(--txt2)}.hl-goal b{min-width:1.2em;text-align:center;font:800 14px var(--body);color:var(--txt)}
 .hl-goal .mini{padding:2px 11px!important;min-height:28px!important;font-size:15px!important;line-height:1!important}
 .hl-msg{margin:6px 0 0;font:800 13.5px/1.4 var(--body);color:var(--txt)}
 .hl-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:128px;margin-top:12px}
 .hl-bars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
-.hl-bars i{display:block;width:100%;max-width:28px;min-height:4px;border-radius:9px 9px 5px 5px;background:linear-gradient(180deg,#a9dcfa,#7cc4f3);transition:height .35s}
+.hl-bars i{display:block;width:100%;max-width:28px;min-height:4px;border-radius:9px 9px 5px 5px;background:linear-gradient(180deg,#c6dce6,#a9c9d9);transition:height .35s}
 .hl-bars b{min-height:13px;font:800 11px/1 var(--body);color:var(--txt2)}.hl-bars small{font:800 10.5px/1 var(--body);color:var(--txt3)}.hl-bars .td small{color:var(--txt)}
 .hl-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .hl-m .main{margin:4px 0 8px}
