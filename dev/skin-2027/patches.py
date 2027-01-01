@@ -1,6 +1,4 @@
 # chạy bên trong build.py (biến s, hàm rep có sẵn)
-# 1) font serif đậm cho tiêu đề
-rep('&family=Cherry+Bomb+One&display=swap','&family=Cherry+Bomb+One&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500..900,100;1,9..144,500..900,100&display=swap')
 # 2) thương hiệu thanh bên kiểu "2027"
 _m=re.search(r'<div class="plaque plq" aria-hidden="true">.*?</div>',s,flags=re.S)
 s=s.replace(_m.group(0),'<div class="brand27" aria-hidden="true"><b>2027</b><span>ti\'s web</span></div>')
@@ -15,7 +13,7 @@ s=s[:_a]+r'''  const scn=scnNow(),ring=`<svg viewBox="0 0 36 36" aria-hidden="tr
       <div class="h27-bar"><span class="h27-ring">${ring}<b>${st.done}</b></span><span class="h27-done">${st.done}/${st.total} việc xong</span><i class="sep"></i>
         <span class="h27-scn" role="group" aria-label="Chọn cảnh nền">${Object.keys(LSCN).map(x=>`<button type="button" data-scn="${x}" aria-pressed="${scn===x}" aria-label="Cảnh ${LSCN[x].toLowerCase()}" title="Cảnh ${LSCN[x].toLowerCase()}"><svg viewBox="0 0 24 24" aria-hidden="true">${SCI[x]}</svg></button>`).join('')}</span>
         <i class="sep"></i><button type="button" class="h27-auto" data-scn="" aria-pressed="${!scnPick}" title="Cảnh tự đổi theo giờ trong ngày">Tự động</button></div>
-      <p class="h27-tip">Mỗi việc xong, Bông leo cao thêm một đoạn.</p></div>
+      <p class="h27-tip">Mỗi việc xong, ti và Duy leo cao thêm một đoạn.</p></div>
   </section>`;
 '''+s[_b:]
 # 4) đưa danh sách việc hôm nay lên ngay dưới lời chào

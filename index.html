@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ti's web</title>
 <meta name="theme-color" content="#211a52">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@500;600;700;800&family=Grandstander:wght@600;700;800;900&family=Cherry+Bomb+One&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500..900,100;1,9..144,500..900,100&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@500;600;700;800&family=Grandstander:wght@600;700;800;900&family=Cherry+Bomb+One&display=swap">
 <style>
 :root{
   color-scheme:light;
@@ -2781,10 +2781,8 @@ html[data-scene="trua"] .sc-sun{opacity:.7}
 :where(html[data-tone="light"]) .gc-foot{background:linear-gradient(#2b246400,#dfdeeb 14px)}
 
 /* ===== SKIN 2027: kính mờ trên nền cảnh, chữ tiêu đề serif đậm ===== */
-:root{--display:'Fraunces','Grandstander',Georgia,serif;
-  --gbg:linear-gradient(170deg,#30287bb0,#1f1a52b0);--gbd:#ffffff26;--gsh:0 30px 60px -34px #0b0726;--cbg:#2b2464a6;--npill:linear-gradient(90deg,#ffffff30,#ffffff18);--inv:#241a4d;--hglow:#0b072688}
+:root{--gbg:linear-gradient(170deg,#30287bb0,#1f1a52b0);--gbd:#ffffff26;--gsh:0 30px 60px -34px #0b0726;--cbg:#2b2464a6;--npill:linear-gradient(90deg,#ffffff30,#ffffff18);--inv:#241a4d;--hglow:#0b072688}
 html[data-tone="light"]{--gbg:linear-gradient(170deg,rgba(255,255,255,.8),rgba(255,255,255,.64));--gbd:rgba(255,255,255,.85);--gsh:0 26px 60px -34px rgba(74,64,150,.55);--cbg:rgba(255,255,255,.62);--npill:rgba(255,255,255,.9);--inv:#fff;--hglow:rgba(255,255,255,.75)}
-h1,h2,h3,.ph-t{letter-spacing:-.012em}
 /* --- khung kính chính --- */
 body:not([data-page="hom-nay"]) #view,.tspread,.tday,.deck{background:var(--gbg)!important;box-shadow:var(--gsh),0 0 0 1px var(--gbd)!important;backdrop-filter:blur(26px) saturate(1.25)!important;-webkit-backdrop-filter:blur(26px) saturate(1.25)!important}
 /* --- thanh bên --- */
@@ -2792,18 +2790,17 @@ nav{background:var(--gbg)!important;box-shadow:var(--gsh),0 0 0 1px var(--gbd)!i
 .brand27{display:none}
 @media (min-width:860px){
   .brand27{display:block;padding:18px 18px 16px;margin:0 0 10px;border-bottom:1px solid var(--ln)}
-  .brand27 b{display:block;font:700 46px/1 var(--display);letter-spacing:-.03em;color:var(--txt)}
+  .brand27 b{display:block;font:400 44px/1 'Cherry Bomb One','Grandstander',sans-serif;letter-spacing:0;color:var(--txt)}
   .brand27 span{display:block;margin-top:9px;font:800 10.5px/1 var(--body);letter-spacing:.34em;text-transform:uppercase;color:var(--txt2)}
   nav a[aria-current=page]{background:var(--npill)!important;color:var(--txt)!important;box-shadow:0 8px 18px -12px rgba(40,30,110,.6),inset 0 0 0 1px var(--gbd)!important}
 }
-header h1{white-space:nowrap;font:800 26px/1 var(--display)!important;letter-spacing:-.02em!important;color:var(--txt)!important;text-shadow:none!important}
-header h1 span{color:inherit!important}
+header h1{white-space:nowrap}
 /* --- lời chào trang Hôm nay --- */
 .hero27{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;min-height:62vh;padding:14px 8px 0;background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
 .h27-l{min-width:0;flex:1 1 auto}
 .h27-date{display:flex;align-items:center;gap:11px;margin:0 0 12px;font:800 12px/1 var(--body);letter-spacing:.17em;text-transform:uppercase;color:var(--txt)}
 .h27-date i{width:1.5px;height:13px;background:currentColor;opacity:.55}
-.h27-hi{margin:0!important;white-space:nowrap;font:800 clamp(46px,4.7vw,84px)/1 var(--display)!important;letter-spacing:-.03em!important;color:var(--txt)!important;text-shadow:0 2px 26px var(--hglow)!important}
+.h27-hi{margin:0!important;white-space:nowrap;font:900 clamp(46px,4.7vw,84px)/1.04 var(--display)!important;letter-spacing:-.01em!important;color:var(--txt)!important;text-shadow:0 2px 26px var(--hglow)!important}
 .h27-sub{margin:16px 0 0;max-width:27em;font:700 15.5px/1.45 var(--body);color:var(--txt);text-shadow:0 1px 14px var(--hglow)}
 .h27-r{display:flex;flex-direction:column;align-items:flex-end;gap:12px;flex:0 0 auto}
 .h27-chips{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}
@@ -2846,7 +2843,7 @@ header h1 span{color:inherit!important}
   background:#ffffffd4 center/15px no-repeat!important;box-shadow:inset 0 0 0 2px #ffffff,0 4px 9px -6px #00000080!important;cursor:pointer;opacity:1!important}
 .tile input::before,.tile input::after{display:none!important;content:none!important}
 .tile.done input,.tile.done .tl-ck{background-color:#fff!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.6l3.3 3.2L13 4.8' fill='none' stroke='%232a2552' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important}
-.tl-t{display:block;padding-right:2px;font:700 15.5px/1.18 var(--display)!important;color:#2a2552!important;letter-spacing:-.01em}
+.tl-t{display:block;padding-right:2px;font:800 15px/1.2 var(--display)!important;color:#2a2552!important}
 .tl-f{margin-top:auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;font:800 11.5px/1 var(--body);color:#2a2552d9}
 .tl-s{white-space:nowrap}.tl-d{display:flex;gap:3px}.tl-d i{width:6px;height:6px;border-radius:50%;background:#2a255238}.tl-d i.on{background:#2a2552}
 .tile:focus-visible,.tile:has(input:focus-visible){outline:3px solid var(--txt);outline-offset:3px}
@@ -3756,10 +3753,10 @@ function sceneSVG(W,H){
   const hill=(y0,amp,ph,cl)=>{let d=`M0 ${H}L0 ${f(y0)}`;for(let x=0;x<=W+40;x+=40)d+=`L${x} ${f(y0+Math.sin(x/W*6.28*1.3+ph)*amp+Math.sin(x/W*6.28*3.1+ph*2)*amp*.35)}`;return `<path class="${cl}" d="${d}L${W} ${H}z"/>`};
   const gy=x=>hz+18+Math.sin(x/W*6.28*1.3+.6)*12;
   const pine=(x,y,s,cl='')=>`<g class="sc-pine ${cl}" transform="translate(${f(x)} ${f(y)}) scale(${f(s)})"><path class="tk" d="M-3 0h6v-14h-6z"/><path class="p1" d="M0-92L-24-40h15l-17 28h52l-17-28h15z"/><path class="p2" d="M0-92L24-40h-15l17 28h-26z"/></g>`;
-  const hx=W*(port?.72:.7),hy=hz+(port?70:64)*k,hs=1.15*k;
+  const hx=W*(port?.8:.7),hy=hz+(port?70:64)*k,hs=1.15*k;
   let back='',front='';
   for(let i=0;i<(port?9:20);i++){const x=r()*W;if(Math.abs(x-hx)<70*k)continue;back+=pine(x,gy(x)+6,(.42+r()*.22)*k,'bk')}
-  const fx=port?[.06,.2,.36,.5,.9]:[.03,.12,.22,.3,.43,.5,.58,.8,.9,.97];
+  const fx=port?[.04,.2,.97]:[.03,.12,.21,.29,.36,.79,.88,.96];
   fx.forEach((q,i)=>{const x=W*q+(r()-.5)*30;front+=pine(x,hz+(52+r()*46)*k,(.8+r()*.5)*k)});
   const cabin=`<g class="sc-cabin" transform="translate(${f(hx)} ${f(hy)}) scale(${f(hs)})"><g class="smoke"><circle cx="27" cy="-84" r="6"/><circle cx="33" cy="-98" r="8"/><circle cx="27" cy="-115" r="10"/></g>
     <path class="ch" d="M20-78h13v28h-13z"/><path class="wl" d="M-46 0v-38h92v38z"/><path class="wl2" d="M-46-38L0-70l46 32z"/><path class="rf" d="M-56-34L0-76l56 42l-9 8L0-61l-47 35z"/>
@@ -3772,7 +3769,9 @@ function sceneSVG(W,H){
   const cl=(x,y,s,o)=>`<g class="sc-cloud" transform="translate(${f(x)} ${f(y)}) scale(${f(s)})" opacity="${o}"><ellipse cx="0" cy="0" rx="90" ry="22"/><ellipse cx="-38" cy="-14" rx="42" ry="24"/><ellipse cx="14" cy="-24" rx="52" ry="30"/><ellipse cx="58" cy="-10" rx="36" ry="20"/></g>`;
   const bird=(x,y,s)=>`<path class="sc-bird" transform="translate(${f(x)} ${f(y)}) scale(${f(s)})" d="M-12 0q6-8 12 0q6-8 12 0"/>`;
   const sunX=W*(port?.78:.74),sunY=hz-mh*(port?.86:.78);
-  scnGeo={W,H,k,hz,port,tr,dog:[hx-(port?150:126)*k,hy+(port?46:36)*k,(port?150:118)*k],bun:[W*(port?.2:.5),hz+(port?118:100)*k,(port?104:76)*k],sheep:(port?96:70)*k};
+  const fw=(port?70:54)*k,fs=(port?62:56)*k,fy=hy+(port?36:28)*k,f0=hx-(port?278:240)*k;
+  scnGeo={W,H,k,hz,port,tr,cw:(port?66:50)*k,fw,fam:['nam','ba','me','xanh'].map((id,i)=>[id,f0+fs*i,fy]),
+    dog:port?[W*.09,hz+122*k,122*k]:[hx+112*k,hy+36*k,110*k],bun:port?[W*.255,hz+124*k,78*k]:[W*.49,hz+104*k,68*k],sheep:port?[W*.945,hz+120*k,84*k]:[W*.43,hz+100*k,74*k]};
   return `<svg class="sc-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs><linearGradient id="scSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sk1)"/><stop offset=".34" style="stop-color:var(--sk2)"/><stop offset=".62" style="stop-color:var(--sk3)"/><stop offset="1" style="stop-color:var(--sk4)"/></linearGradient>
       <radialGradient id="scSun"><stop offset="0" style="stop-color:var(--sun);stop-opacity:.95"/><stop offset=".35" style="stop-color:var(--sun);stop-opacity:.45"/><stop offset="1" style="stop-color:var(--sun);stop-opacity:0"/></radialGradient>
@@ -3791,12 +3790,34 @@ function sceneSVG(W,H){
     <g id="scPals"></g>
     ${hill(hz+150*k,8,4.1,'sc-g3')}
   </svg>`}
+/* người trong cảnh: hình vẽ chibi đơn giản (tóc, kính, màu áo), không phải ảnh thật */
+const CHB={ti:{hair:'#a8643f',long:1,top:'#ffcfdc',kind:'aodai',pants:'#ffe7ed',shoe:'#4a3b46',clip:'#ff7fa5'},
+  duy:{hair:'#1f1b24',gl:2,top:'#e2393f',kind:'jersey',sleeve:'#232a5c',stripe:'#f6c33b',pants:'#232a5c',short:1,shoe:'#f4f4f6'},
+  ba:{hair:'#2a2530',gl:1,top:'#cfd9ee',kind:'shirt',pants:'#24212c',shoe:'#1c1a22'},
+  me:{hair:'#2a2530',bun:1,top:'#fbf6ee',kind:'shirt',skirt:'#d9a08c',shoe:'#1c1a22'},
+  nam:{hair:'#1f1b24',gl:1,top:'#ffffff',kind:'jacket',jacket:'#2b3050',pants:'#f3f3f6',shoe:'#ffffff'},
+  xanh:{hair:'#8a4a35',long:1,top:'#cfe3f3',kind:'aodai',pants:'#e6f0f8',shoe:'#f3b9c6'}};
+function chibiSVG(id){const c=CHB[id],sk='#ffe0cc',ln='#5a4250',ad=c.kind==='aodai';
+  const legs=ad?`<path d="M21 84h8v13h-8zM31 84h8v13h-8z" fill="${c.pants}"/>`:c.skirt?`<path d="M24 86h4v10h-4zM32 86h4v10h-4z" fill="${sk}"/>`:c.short?`<path d="M22.5 82h5v14h-5zM32.5 82h5v14h-5z" fill="${sk}"/><path d="M20 70h9.5v14h-9.5zM30.5 70h9.5v14h-9.5z" fill="${c.pants}"/>`:`<path d="M20.5 70h8.5v27h-8.5zM31 70h8.5v27h-8.5z" fill="${c.pants}"/>`;
+  const shoes=`<ellipse cx="24.5" cy="98.5" rx="6" ry="3.2" fill="${c.shoe}" stroke="#0002" stroke-width=".6"/><ellipse cx="35.5" cy="98.5" rx="6" ry="3.2" fill="${c.shoe}" stroke="#0002" stroke-width=".6"/>`;
+  const body=ad?`<path d="M19 47q11-5 22 0l5.5 42q-8 4-14.5 1V66h-4v24q-6.5 3-14.5-1z" fill="${c.top}"/><path d="M25.5 46.5q4.5 3 9 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray=".2 2.6"/>`
+    :c.skirt?`<path d="M19 68L14 91q16 5 32 0l-5-23z" fill="${c.skirt}"/><path d="M22.5 73l-2.5 17M27 73l-1 19M33 73l1 19M37.5 73l2.5 17" stroke="#0000001f" stroke-width="1"/><path d="M18 48q12-6 24 0l1.5 22q-13.5 4-27 0z" fill="${c.top}"/>`
+    :`<path d="M18 48q12-6 24 0l1.5 24q-13.5 4-27 0z" fill="${c.top}"/>`+(c.kind==='jacket'?`<path d="M18 48q5-3 9-3.4V73q-6 0-10.5-1.2zM42 48q-5-3-9-3.4V73q6 0 10.5-1.2z" fill="${c.jacket}"/>`:c.kind==='jersey'?`<path d="M18.5 47.5l6.5-2.5l1.5 4.5zM41.5 47.5l-6.5-2.5l-1.5 4.5z" fill="${c.stripe}"/><path d="M26 45q4 3.2 8 0" fill="none" stroke="${c.sleeve}" stroke-width="2.4" stroke-linecap="round"/>`:`<path d="M30 47v25" stroke="#00000014" stroke-width="1.2"/><path d="M26 45.5l4 4l4-4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>`);
+  const ac=c.kind==='jacket'?c.jacket:c.kind==='jersey'?c.sleeve:c.top,al=c.kind==='jersey'?9:ad?21:19,hy=48+al+(c.kind==='jersey'?9:1.5);
+  const arms=(c.kind==='jersey'?`<rect x="12.7" y="54" width="5" height="12" rx="2.5" fill="${sk}"/><rect x="42.3" y="54" width="5" height="12" rx="2.5" fill="${sk}"/>`:'')+`<rect x="11.5" y="48" width="7.5" height="${al}" rx="3.7" fill="${ac}"/><rect x="41" y="48" width="7.5" height="${al}" rx="3.7" fill="${ac}"/><circle cx="15.2" cy="${hy}" r="3.3" fill="${sk}"/><circle cx="44.8" cy="${hy}" r="3.3" fill="${sk}"/>`;
+  const hb=c.long?`<path d="M9.5 26q-4 24 2 42q5.5 4 9-1l2-32zM50.5 26q4 24-2 42q-5.5 4-9-1l-2-32z" fill="${c.hair}"/>`:c.bun?`<circle cx="30" cy="8" r="6.5" fill="${c.hair}"/>`:'';
+  const hf=c.long?`<path d="M10.4 31q-2.4-25 19.6-25t19.6 25q-2.6-9.5-8.6-12.5q-9 5.5-21 4.5q-6 2-9.6 8z" fill="${c.hair}"/>`:c.bun?`<path d="M10.8 28q-1.3-22 19.2-22t19.2 22q-4-8-10-10.5q-10 5-19.5 3q-5.4 2-8.9 7.5z" fill="${c.hair}"/>`:`<path d="M10.6 27.5q-1.6-22 19.4-22t19.4 22q-3-6.5-7-9q-3 4-9 4.5q-1-2.5-1-4q-5 4-12 4q-5.2.5-9.8 4.5z" fill="${c.hair}"/>`;
+  const face=`<ellipse cx="23" cy="30.5" rx="2.1" ry="2.7" fill="${ln}"/><ellipse cx="37" cy="30.5" rx="2.1" ry="2.7" fill="${ln}"/><circle cx="23.7" cy="29.6" r=".8" fill="#fff"/><circle cx="37.7" cy="29.6" r=".8" fill="#fff"/><ellipse cx="17.5" cy="36" rx="3.4" ry="2.2" fill="#ff9fb0" opacity=".55"/><ellipse cx="42.5" cy="36" rx="3.4" ry="2.2" fill="#ff9fb0" opacity=".55"/><path d="M27 37.5q3 2.6 6 0" fill="none" stroke="${ln}" stroke-width="1.6" stroke-linecap="round"/>`;
+  const gl=c.gl?`<g fill="#ffffff2e" stroke="${c.gl===2?'#17141c':'#4a4452'}" stroke-width="${c.gl===2?2.4:1.5}"><rect x="16.5" y="25.5" width="11.5" height="9.5" rx="${c.gl===2?2.5:4}"/><rect x="32" y="25.5" width="11.5" height="9.5" rx="${c.gl===2?2.5:4}"/><path d="M28 29.5h4" fill="none"/></g>`:'';
+  const clip=c.clip?`<path d="M13.5 18c-2.2-2.8 1.5-5.4 3.3-2.6c1.8-2.8 5.5-.2 3.3 2.6l-3.3 3.3z" fill="${c.clip}"/>`:'';
+  return `<svg class="sc-pal sc-chb" viewBox="0 0 60 104">${hb}${legs}${shoes}${body}${arms}<circle cx="30" cy="27" r="19" fill="${sk}"/>${hf}${face}${gl}${clip}</svg>`}
 /* mascot đặt thẳng vào cảnh: Bông leo theo % việc xong, Cá ngồi trước nhà, thỏ ngoài bãi cỏ */
 function scnPals(){const g=document.getElementById('scPals');if(!g||!scnGeo)return;const q=scnGeo,sl=(document.documentElement.dataset.scene||'')==='dem';
   let pc=0;try{pc=(G&&G.today&&G.today.pct)||0}catch(e){}
   const at=(svg,x,y,w,cls)=>{const m=/viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg),h=m?w*(+m[2])/(+m[1]):w;return svg.replace('<svg ',`<svg x="${(x-w/2).toFixed(1)}" y="${(y-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" data-pal="${cls}" `)};
-  const p=scnPt(q.tr,pc),key=[sl?1:0,Math.round(pc*100),q.W,q.H].join('|');if(g.dataset.k===key)return;g.dataset.k=key;
-  g.innerHTML=at(sheepSVG(sl?'sleepy':pc>=.8?'happy':'smile','sc-pal'),p[0],p[1]+6*q.k,q.sheep,'sheep')+at(bunnySVG('sc-pal',sl),q.bun[0],q.bun[1],q.bun[2],'bunny')+at(dogSVG('sc-pal',sl),q.dog[0],q.dog[1],q.dog[2],'dog')}
+  const p=scnPt(q.tr,pc),p2=scnPt(q.tr,Math.max(0,pc-.07)),key=[sl?1:0,Math.round(pc*100),q.W,q.H].join('|');if(g.dataset.k===key)return;g.dataset.k=key;
+  g.innerHTML=q.fam.map(([id,x,y])=>at(chibiSVG(id),x,y,q.fw,id)).join('')+at(sheepSVG(sl?'sleepy':'smile','sc-pal'),q.sheep[0],q.sheep[1],q.sheep[2],'sheep')+at(bunnySVG('sc-pal',sl),q.bun[0],q.bun[1],q.bun[2],'bunny')+at(dogSVG('sc-pal',sl),q.dog[0],q.dog[1],q.dog[2],'dog')
+    +at(chibiSVG('duy'),p2[0]-(pc<.07?q.cw*.95:0),p2[1]+7*q.k,q.cw,'duy')+at(chibiSVG('ti'),p[0],p[1]+7*q.k,q.cw,'ti')}
 let scnWH=[0,0];
 function paintSky(){const el=$('sky');if(!el)return;let W=innerWidth,H=innerHeight;
   /* thanh địa chỉ điện thoại ẩn hiện làm đổi chiều cao chút ít: giữ nguyên cảnh để nền không nhảy */
@@ -3845,7 +3866,7 @@ function vToday(){
       <div class="h27-bar"><span class="h27-ring">${ring}<b>${st.done}</b></span><span class="h27-done">${st.done}/${st.total} việc xong</span><i class="sep"></i>
         <span class="h27-scn" role="group" aria-label="Chọn cảnh nền">${Object.keys(LSCN).map(x=>`<button type="button" data-scn="${x}" aria-pressed="${scn===x}" aria-label="Cảnh ${LSCN[x].toLowerCase()}" title="Cảnh ${LSCN[x].toLowerCase()}"><svg viewBox="0 0 24 24" aria-hidden="true">${SCI[x]}</svg></button>`).join('')}</span>
         <i class="sep"></i><button type="button" class="h27-auto" data-scn="" aria-pressed="${!scnPick}" title="Cảnh tự đổi theo giờ trong ngày">Tự động</button></div>
-      <p class="h27-tip">Mỗi việc xong, Bông leo cao thêm một đoạn.</p></div>
+      <p class="h27-tip">Mỗi việc xong, ti và Duy leo cao thêm một đoạn.</p></div>
   </section>`;
   const spread=`<section class="tspread full" id="spread">
     <div class="sp-next">${BOW}${nxt}</div>
