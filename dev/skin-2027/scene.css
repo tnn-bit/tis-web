@@ -1,5 +1,5 @@
 /* ===== CẢNH NỀN ===== */
-html{--sk1:#2a1a1d;--sk2:#3c2629;--sk3:#573a3d;--sk4:#7a5557;--sun:#c38380;--hz:#6a4a4c}
+html{--sk1:#14103f;--sk2:#241d66;--sk3:#3a3291;--sk4:#5a4fae;--sun:#8f86ff;--hz:#4a4199}
 html[data-scene="sang"]{--sk1:#f3e2df;--sk2:#f7dcd8;--sk3:#f5d1cc;--sk4:#fcefe7;--sun:#fff6ec;--hz:#f8e2dc;
   --mF1:#f1d8d4;--mF2:#e9c8c4;--mF3:#f6e3df;--mF4:#e2bbb7;--m1:#e4b3ae;--m2:#c98a87;--m3:#f1cfc8;--m4:#ba7b78;--sn:#ffffff;--sn2:#f9ece8;
   --g1:#f6e4d7;--g2:#efd3c1;--g3:#e7c3ad;--p1:#d39d99;--p2:#bb827f;--pb1:#e7c0bc;--pb2:#dbaeaa;--tk:#a57c72;
@@ -12,10 +12,10 @@ html[data-scene="chieu"]{--sk1:#d99c97;--sk2:#e8b1a7;--sk3:#f3cab5;--sk4:#fae5d1
   --mF1:#dca9a5;--mF2:#ce9894;--mF3:#e5b9b3;--mF4:#c38b87;--m1:#d2928e;--m2:#ac6d6b;--m3:#e8b3a7;--m4:#9b5f5e;--sn:#fdf1ea;--sn2:#f1dad2;
   --g1:#ebc8b1;--g2:#dfb79f;--g3:#d2a58d;--p1:#ae7471;--p2:#935d5b;--pb1:#c9948f;--pb2:#ba827d;--tk:#7c504c;
   --wl:#f6e0cd;--wl2:#e9cfba;--rf:#ac6d6b;--ch:#9b5f5e;--dr:#9b5f5e;--wn:#ffe2b0;--smk:#fdeee6;--rk:#d6aaa3;--tn1:#eec3bb;--tn2:#dba69f;--trail:#fff8f0;--flag:#fff1e6;--bird:#7c504c}
-html[data-scene="dem"]{--sk1:#2a1a1d;--sk2:#3c2629;--sk3:#573a3d;--sk4:#7a5557;--sun:#c38380;--hz:#6a4a4c;
-  --mF1:#5e4345;--mF2:#50383a;--mF3:#6c4e50;--mF4:#473132;--m1:#715153;--m2:#533739;--m3:#8c6668;--m4:#482f31;--sn:#f2e6e1;--sn2:#d8c4c0;
-  --g1:#4b3436;--g2:#412c2e;--g3:#372527;--p1:#3b2729;--p2:#2f1e20;--pb1:#4f3739;--pb2:#442e30;--tk:#241618;
-  --wl:#7c5759;--wl2:#6b494b;--rf:#3b2729;--ch:#583b3d;--dr:#3b2729;--wn:#ffd9a8;--smk:#a2888a;--rk:#614648;--tn1:#7f5c5e;--tn2:#6b494b;--trail:#f2e6e1;--flag:#e3aaa6;--bird:#f2e6e1}
+html[data-scene="dem"]{--sk1:#0f0b36;--sk2:#1d1760;--sk3:#322a8a;--sk4:#4c42a6;--sun:#7f78f0;--hz:#3d3593;
+  --mF1:#3d378c;--mF2:#322c7a;--mF3:#49439b;--mF4:#2c2670;--m1:#4b45a0;--m2:#342e80;--m3:#5f59b4;--m4:#2b2570;--sn:#d9dcf8;--sn2:#aeb2e6;
+  --g1:#303a78;--g2:#29316a;--g3:#222a5c;--p1:#27346a;--p2:#1c2654;--pb1:#2e3a76;--pb2:#263066;--tk:#1a1f45;
+  --wl:#4a3f78;--wl2:#40366c;--rf:#2a2458;--ch:#3a3168;--dr:#251f4c;--wn:#ffd98a;--smk:#8f8ad0;--rk:#3d3a86;--tn1:#5a4f9c;--tn2:#463d86;--trail:#e6e6ff;--flag:#ff8fa8;--bird:#e6e6ff}
 #sky{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(180deg,var(--sk1),var(--sk2) 34%,var(--sk3) 62%,var(--sk4));pointer-events:none}
 #sky .sc-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sc-pk.far .f1,.sc-pk.far .f3{fill:var(--mF1)}.sc-pk.far .f2{fill:var(--mF2)}.sc-pk.far .f4{fill:var(--mF4)}.sc-pk.far .sn{fill:var(--sn);opacity:.75}.sc-pk.far .sn2{fill:var(--sn2);opacity:.75}
@@ -28,13 +28,13 @@ html[data-scene="dem"]{--sk1:#2a1a1d;--sk2:#3c2629;--sk3:#573a3d;--sk4:#7a5557;-
 .sc-cabin .smoke circle{fill:var(--smk);opacity:.7}
 .sc-rock{fill:var(--rk)}.sc-tent .t1{fill:var(--tn1)}.sc-tent .t2{fill:var(--tn2)}
 .sc-cloud ellipse{fill:#fff}.sc-bird{fill:none;stroke:var(--bird,#7a5a4e);stroke-width:2.2;stroke-linecap:round;opacity:.7}
-.sc-star{fill:#f6efe2;opacity:.85}.sc-star.tw{animation:scTw 3.6s ease-in-out infinite;animation-delay:var(--dl)}
+.sc-star{fill:#fff;opacity:.85}.sc-star.tw{animation:scTw 3.6s ease-in-out infinite;animation-delay:var(--dl)}
 @keyframes scTw{50%{opacity:.25}}
-.sc-moon path{fill:#f3e6cc}.sc-moon .mg{fill:#f3e6cc;opacity:.1}
+.sc-moon path{fill:#fff3c4}.sc-moon .mg{fill:#fff3c4;opacity:.1}
 .sc-lamp path{stroke:var(--tk);stroke-width:3;stroke-linecap:round}.sc-lamp .bl{fill:#ffe7a8}
 .sc-night,.sc-lamps{display:none}.sc-day{display:block}
 html[data-scene="dem"] .sc-night,html[data-scene="dem"] .sc-lamps{display:block}html[data-scene="dem"] .sc-day{display:none}
-html[data-scene="dem"] .sc-sun{opacity:.35}html[data-scene="dem"] .sc-cabin .wn{filter:drop-shadow(0 0 6px #ffd9a8)}
+html[data-scene="dem"] .sc-sun{opacity:.35}html[data-scene="dem"] .sc-cabin .wn{filter:drop-shadow(0 0 6px #ffd98a)}
 html[data-scene="trua"] .sc-sun{opacity:.7}
 .sc-pal{overflow:visible}
 @media (prefers-reduced-motion:reduce){.sc-star.tw{animation:none}}

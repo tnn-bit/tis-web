@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Công cụ màu cho ti's web.
-1) warm(): đổi lớp màu ĐÊM (tím indigo) sang bảng màu chủ đạo mới: kem (E8E1D1), đào (D8B69F), hồng đất (C38380), nâu hồng (9C7164), nâu đậm (4B342C).
-2) light_layer(): sinh lớp màu cho tông SÁNG (html[data-tone="light"]) từ lớp màu đêm đã đổi.
+Tông ĐÊM giữ nguyên lớp màu đêm tím xanh có sẵn. Tông SÁNG dùng bảng màu chủ đạo: kem (E8E1D1), đào (D8B69F), hồng đất (C38380), nâu hồng (9C7164), nâu đậm (4B342C, chỉ cho chữ).
+1) warm(): đổi một màu của lớp đêm sang trục hồng, đào, kem.
+2) light_layer(warm_css(lớp đêm)): sinh lớp màu cho tông SÁNG (html[data-tone="light"]).
 Chỉ xử lý các luật từ mốc 'ĐÊM MỘNG MƠ' trở đi."""
 import re,colorsys
 PRE_MARK='ĐÊM MỘNG MƠ (dreamy night)'
@@ -188,7 +189,12 @@ def light_layer(css):
             for d in split_top(body,';'):
                 if ':' not in d: continue
                 p,v=d.split(':',1);p=p.strip().lower();v=v.strip()
-                if p.startswith('--') or not v or not classify(p): continue
+                if not v: continue
+                if p.startswith('--'):
+                    # biến màu đặt trong luật (vd màu theo điểm chữ): tông sáng dùng bản đã đổi sang bảng màu mới
+                    if COL.search(MASK.sub('',v)): decl.append('%s:%s'%(p,v))
+                    continue
+                if not classify(p): continue
                 imp=''
                 if v.endswith('!important'): v=v[:-10].rstrip();imp='!important'
                 nv=tr_light(p,v)
@@ -208,8 +214,12 @@ def warm_js(txt):
         n=warm(parse_hex(m.group(0)))
         return m.group(0) if n is None else fmt_hex(*n)
     return HEX68.sub(sub,txt)
+def night_layer(s):
+    """css của lớp màu đêm trong trang (giữ nguyên, tông đêm vẫn là đêm tím xanh)"""
+    m=re.search(r'<style[^>]*>',s);a=m.end();b=s.index('</style>',a);css=s[a:b]
+    i=css.index(PRE_MARK);return css[css.rindex('/*',0,i):]
 def warm_page(s):
-    """trả về (html đã đổi màu lớp đêm, css của lớp đêm đã đổi màu)"""
+    """(không còn dùng) trả về (html đã đổi màu lớp đêm, css của lớp đêm đã đổi màu)"""
     m=re.search(r'<style[^>]*>',s);a=m.end();b=s.index('</style>',a);css=s[a:b]
     i=css.index(PRE_MARK);i=css.rindex('/*',0,i);layer=warm_css(css[i:])
     s=s[:a]+css[:i]+layer+s[b:]

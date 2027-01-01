@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Ghép bản ti's web mới: mỗi bản gốc (bản trong Claude, bản trên GitHub) + cùng các mảnh skin 2027.
-Thứ tự: đổi lớp màu đêm sang bảng màu chủ đạo (tone.warm_page) -> chèn mã -> thêm CSS (cảnh, tông sáng sinh tự động, skin, tiện ích)."""
+Thứ tự: chèn mã -> thêm CSS (cảnh, tông sáng sinh tự động theo bảng màu chủ đạo, skin, tiện ích). Tông đêm giữ lớp màu đêm gốc."""
 import re,os,sys
 B=os.path.dirname(os.path.abspath(__file__))+'/'
 sys.path.insert(0,B)
 import tone
 def rd(n): return open(B+n,encoding='utf-8').read() if os.path.exists(B+n) else ''
 def build(base,out):
-    s,layer=tone.warm_page(rd(base));light,st=tone.light_layer(layer)
+    s=rd(base);light,st=tone.light_layer(tone.warm_css(tone.night_layer(s)))
     g={'s':s,'re':re,'EXTRAS':rd('extras.js')}
     def rep(a,b,n=1):
         c=g['s'].count(a);assert c==n,('patch không khớp',base,a[:80],c);g['s']=g['s'].replace(a,b)

@@ -7,7 +7,7 @@ html[data-tone="light"]{--txt:#4b342c;--txt2:#8a5f5a;--txt3:#b5928c;--pk:#e6b3af
   --blush:rgba(255,251,249,.5);--blush2:rgba(255,251,249,.7);--pink:rgba(176,122,118,.22);--edge:rgba(176,122,118,.22);--edge2:rgba(176,122,118,.22);--pxo:rgba(176,122,118,.22);--ol:rgba(176,122,118,.32);color-scheme:light}
 /* tờ nhập buổi: nền đặc hơn để chữ không lẫn với trang phía sau */
 #sheet{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
-html[data-tone="dark"] #sheet{background:#1a0f118c}html[data-tone="dark"] #sheet form{background:#4f3336f4;box-shadow:0 0 0 1px #ffffff26}
+html[data-tone="dark"] #sheet{background:#0b07268c}html[data-tone="dark"] #sheet form{background:#2b2464f4;box-shadow:0 0 0 1px #ffffff26}
 html[data-tone="light"] #sheet{background:rgba(140,84,84,.28)}
 html[data-tone="light"] #sheet form{background:rgba(255,251,249,.97);box-shadow:0 -24px 60px -24px rgba(140,84,84,.38),0 0 0 1px rgba(255,255,255,.92)}
 /* màu chữ theo điểm chữ (A, B, C, D) cho nền sáng */

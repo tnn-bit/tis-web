@@ -1,6 +1,5 @@
 /* ===== SKIN 2027: kính mờ trên nền cảnh, chữ tiêu đề serif đậm ===== */
-:root{--txt:#f9f0ea;--txt2:#e8d0cb;--txt3:#c0a09c;--pk:#e3aaa6;--pk2:#c38380;--lv:#e6c6b4;--st:#f0d3b8;--gl:#4f3336bd;--gl2:#624245d6;
-  --gbg:linear-gradient(170deg,#634447bd,#3f282abd);--gbd:#ffffff26;--gsh:0 30px 60px -34px #1a0f11;--cbg:#4f3336ad;--npill:linear-gradient(90deg,#ffffff2e,#ffffff16);--inv:#3f282a;--hglow:#1a0f1199;--ring:#e3aaa6}
+:root{--gbg:linear-gradient(170deg,#30287bb0,#1f1a52b0);--gbd:#ffffff26;--gsh:0 30px 60px -34px #0b0726;--cbg:#2b2464a6;--npill:linear-gradient(90deg,#ffffff30,#ffffff18);--inv:#241a4d;--hglow:#0b072688;--ring:#ffb8d2}
 html[data-tone="light"]{--gbg:linear-gradient(170deg,rgba(255,252,250,.88),rgba(254,245,241,.72));--gbd:rgba(255,255,255,.92);--gsh:0 26px 60px -34px rgba(160,96,94,.45);--cbg:rgba(255,251,249,.76);--npill:rgba(255,255,255,.96);--inv:#fff;--hglow:rgba(255,249,246,.82);--ring:#c38380}
 /* --- khung kính chính --- */
 body:not([data-page="hom-nay"]) #view,.tspread,.tday,.deck{background:var(--gbg)!important;box-shadow:var(--gsh),0 0 0 1px var(--gbd)!important;backdrop-filter:blur(26px) saturate(1.25)!important;-webkit-backdrop-filter:blur(26px) saturate(1.25)!important}
